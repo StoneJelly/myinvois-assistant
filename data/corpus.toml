@@ -1,0 +1,30 @@
+# Corpus manifest: every document the assistant may answer from.
+# access = "client" -> visible to everyone; "staff" -> staff only.
+# Raw files are not committed (LHDN copyright); run `make download` to fetch them.
+
+[[documents]]
+id = "guideline"
+title = "IRBM e-Invoice Guideline"
+file = "data/raw/IRBM-e-Invoice-Guideline.pdf"
+url = "https://www.hasil.gov.my/wp-content/uploads/IRBM-e-Invoice-Guideline.pdf"
+access = "client"
+
+[[documents]]
+id = "specific"
+title = "IRBM e-Invoice Specific Guideline"
+file = "data/raw/IRBM-e-Invoice-Specific-Guideline.pdf"
+url = "https://www.hasil.gov.my/wp-content/uploads/IRBM-e-Invoice-Specific-Guideline.pdf"
+access = "client"
+
+[[documents]]
+id = "faq"
+title = "LHDNM e-Invoice General FAQs"
+file = "data/raw/lhdnm-e-invoice-general-faqs.pdf"
+url = "https://www.hasil.gov.my/wp-content/uploads/lhdnm-e-invoice-general-faqs.pdf"
+access = "client"
+
+[[documents]]
+id = "staff-sop"
+title = "Internal SOP: Handling e-Invoice Rejections (fictional firm)"
+file = "data/staff/staff-sop.md"
+access = "staff"
