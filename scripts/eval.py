@@ -1,6 +1,6 @@
 """Retrieval eval: hit@k, evidence recall@k, MRR, permission leakage, latency.
 
-Usage: python -m scripts.eval [--split dev|heldout|all] [--retriever bm25] [-k 5]
+Usage: python -m scripts.eval [--split dev|heldout|all] [--retriever bm25|dense|hybrid] [-k 5]
 Answer-level metrics (correctness, citation support, abstention) arrive in week 2.
 """
 
@@ -13,11 +13,11 @@ from pathlib import Path
 
 from app.config import ROOT, settings
 from app.corpus import load_chunks
-from app.retrieval import BM25Retriever, Retriever
+from app.retrieval import Retriever, make_retriever
 
 QUESTIONS_PATH = ROOT / "eval" / "questions.jsonl"
 RESULTS_DIR = ROOT / "eval" / "results"
-RETRIEVERS = {"bm25": BM25Retriever}
+RETRIEVERS = ("bm25", "dense", "hybrid")
 
 
 def load_questions(path: Path, split: str) -> list[dict]:
@@ -80,12 +80,12 @@ def run(retriever: Retriever, questions: list[dict], k: int) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", default="dev", choices=["dev", "heldout", "all"])
-    parser.add_argument("--retriever", default="bm25", choices=list(RETRIEVERS))
+    parser.add_argument("--retriever", default="bm25", choices=RETRIEVERS)
     parser.add_argument("-k", type=int, default=settings.top_k)
     args = parser.parse_args()
 
     chunks = load_chunks(settings.chunks_path)
-    retriever = RETRIEVERS[args.retriever](chunks)
+    retriever = make_retriever(args.retriever, chunks, settings)
     questions = load_questions(QUESTIONS_PATH, args.split)
     summary = run(retriever, questions, args.k)
 

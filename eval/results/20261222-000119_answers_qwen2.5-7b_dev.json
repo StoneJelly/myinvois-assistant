@@ -1,0 +1,521 @@
+{
+  "run_at": "2026-12-22T00:01:19",
+  "split": "dev",
+  "retriever": "hybrid",
+  "model": "qwen2.5:7b",
+  "judge_model": "qwen2.5:7b",
+  "corpus_version": "9fe9c46e9e18",
+  "questions": 13,
+  "summary": {
+    "answer_correct": "10/10",
+    "cites_labelled_page": "10/10",
+    "abstention_precision": "2/2",
+    "abstention_recall": "2/3",
+    "invalid_citations": 0,
+    "judge_no_verdict": 0,
+    "latency_s_p50": 1.6,
+    "latency_s_p95": 4.4,
+    "input_tokens": 19901,
+    "output_tokens": 541,
+    "judge_tokens": 1728,
+    "cost_usd": 0.0,
+    "cost_per_correct_usd": 0.0
+  },
+  "per_question": [
+    {
+      "id": "q001",
+      "type": "ordinary",
+      "question": "How long does a supplier have to cancel an e-Invoice after it has been validated?",
+      "expected_abstain": false,
+      "text": "A supplier has 72 hours from the time of validation to cancel an e-Invoice [1][2][3][4].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "evidence_id": "guideline:26",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 26,
+          "snippet": "from the time of validation. e. If the Supplier did not accept the request for rejection initiated by the Buyer (or did not proceed to cancel the said e-Invoice), no cancellation would be allowed after the 72 hours have elapsed. Any amendme"
+        },
+        {
+          "n": 2,
+          "evidence_id": "guideline:25",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 25,
+          "snippet": "However, the IRBM acknowledges that there may be practical challenges in sharing the validated e-Invoice with the Buyer. Therefore, until further notice, the IRBM provides a concession allowing the Supplier to share either the validated e-I"
+        },
+        {
+          "n": 3,
+          "evidence_id": "guideline:34",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 34,
+          "snippet": "c. Upon the Buyer initiating the rejection request, a notification will be sent to the Supplier. d. If the Supplier is satisfied / agreeable to the reason provided, the Supplier may proceed to cancel the said e-Invoice within 72 hours from "
+        },
+        {
+          "n": 4,
+          "evidence_id": "guideline:33",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 33,
+          "snippet": "MyInvois Portal. However, the IRBM acknowledges that there may be practical challenges in sharing the validated e-Invoice with the Buyer. Therefore, until further notice, the IRBM provides a concession allowing the Supplier to share either "
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:26",
+        "guideline:25",
+        "guideline:34",
+        "guideline:33",
+        "faq:20"
+      ],
+      "input_tokens": 1604,
+      "output_tokens": 28,
+      "retrieval_ms": 267.0670999214053,
+      "generation_ms": 7097.548500052653,
+      "correct": true,
+      "judge_raw": "PASS",
+      "cites_evidence": true
+    },
+    {
+      "id": "q002",
+      "type": "ordinary",
+      "question": "Can I edit an e-Invoice in the MyInvois Portal after IRBM has validated it?",
+      "expected_abstain": false,
+      "text": "No, the supplier would need to cancel the e-Invoice within 72 hours from the time of validation and reissue a new e-Invoice. Any changes after 72 hours from the time of validation would require the supplier to issue a new e-Invoice (i.e., debit note, credit note, refund note e-Invoice) to adjust the original e-Invoice issued. [2][3]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "evidence_id": "faq:20",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 20,
+          "snippet": "(v) Sharing of e-Invoices 45. Does IRBM provide a standard visual representation template for suppliers to share the e-Invoices to buyers upon IRBM's validation? Taxpayers are allowed to adopt any format for the visual representation of the"
+        },
+        {
+          "n": 3,
+          "evidence_id": "guideline:25",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 25,
+          "snippet": "However, the IRBM acknowledges that there may be practical challenges in sharing the validated e-Invoice with the Buyer. Therefore, until further notice, the IRBM provides a concession allowing the Supplier to share either the validated e-I"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:24",
+        "faq:20",
+        "guideline:25",
+        "specific:41",
+        "specific:69"
+      ],
+      "input_tokens": 1446,
+      "output_tokens": 85,
+      "retrieval_ms": 15.651999972760677,
+      "generation_ms": 2464.726399979554,
+      "correct": true,
+      "judge_raw": "PASS",
+      "cites_evidence": true
+    },
+    {
+      "id": "q003",
+      "type": "ordinary",
+      "question": "Is there a standard IRBM template for the visual representation of an e-Invoice?",
+      "expected_abstain": false,
+      "text": "No, there is no standard IRBM template for the visual representation of an e-Invoice. Taxpayers are allowed to adopt any format for the visual representation of the e-Invoice as per current practice, provided the QR code is embedded accordingly. [1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "evidence_id": "faq:20",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 20,
+          "snippet": "(v) Sharing of e-Invoices 45. Does IRBM provide a standard visual representation template for suppliers to share the e-Invoices to buyers upon IRBM's validation? Taxpayers are allowed to adopt any format for the visual representation of the"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:20",
+        "specific:30",
+        "specific:3",
+        "specific:84",
+        "guideline:32"
+      ],
+      "input_tokens": 1444,
+      "output_tokens": 54,
+      "retrieval_ms": 12.231200002133846,
+      "generation_ms": 1785.490500042215,
+      "correct": true,
+      "judge_raw": "PASS",
+      "cites_evidence": true
+    },
+    {
+      "id": "q004",
+      "type": "ordinary",
+      "question": "If a buyer does not need an e-Invoice, by when must the supplier submit the consolidated e-Invoice?",
+      "expected_abstain": false,
+      "text": "Within seven (7) calendar days after the end of the billing month. [1][2][3][4][5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "evidence_id": "specific:49",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 49,
+          "snippet": "4.3 Issuance of consolidated e-Invoice for Buyers who do not require e-Invoice 4.3.1 In the case where a Buyer does not require an e-Invoice, Supplier will issue a normal statement / bill to Buyer (same as current business practice, in whic"
+        },
+        {
+          "n": 2,
+          "evidence_id": "specific:18",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 18,
+          "snippet": "3.6 Scenario 2: Where the Buyer does not require an e-Invoice 3.6.1 Where the Buyer does not require an e-Invoice, the Supplier will issue a normal receipt to the Buyer (same as current business practice). However, such receipt would not be"
+        },
+        {
+          "n": 3,
+          "evidence_id": "specific:50",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 50,
+          "snippet": "The process of issuing a consolidated e-Invoice is similar to the e-Invoice workflow as discussed in Section 2.3 (e-Invoice model via MyInvois Portal) and Section 2.4 (e-Invoice model via API) with the following exception: • Once the consol"
+        },
+        {
+          "n": 4,
+          "evidence_id": "specific:24",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 24,
+          "snippet": "Unlike Hibiscus Mart, Cer-Mart Sdn Bhd decides to consolidate its sales revenue of each branch in separate consolidated e-Invoices by presenting each receipt as a single line item. Note that Cer-Mart is required to include all the receipt r"
+        },
+        {
+          "n": 5,
+          "evidence_id": "specific:124",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 124,
+          "snippet": "an e-Invoice, the foreign e-commerce platform provider is allowed to aggregate transactions with Purchasers who do not require an e-Invoice (except certain activities / transactions as mentioned in Table 3.6 of this e-Invoice Specific Guide"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:49",
+        "specific:18",
+        "specific:50",
+        "specific:24",
+        "specific:124"
+      ],
+      "input_tokens": 1488,
+      "output_tokens": 27,
+      "retrieval_ms": 14.689299976453185,
+      "generation_ms": 1214.3555000657216,
+      "correct": true,
+      "judge_raw": "PASS",
+      "cites_evidence": true
+    },
+    {
+      "id": "q005",
+      "type": "ordinary",
+      "question": "What TIN should I use on an e-Invoice for a foreign buyer who has no Malaysian TIN?",
+      "expected_abstain": false,
+      "text": "You should use the general TIN \"EI00000000020\" for foreign buyers without a TIN. This is applicable when the foreign buyer only provides a passport number [2][3].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "evidence_id": "specific:146",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 146,
+          "snippet": "APPENDIX 1 - LIST OF GENERAL TIN No. General TIN Applicable to the following transaction \"EI00000000010\" as General Public's TIN i. Individual's (i.e., Supplier, Buyer, Shipping Recipient) TIN in the e-Invoice for Malaysian individual where"
+        },
+        {
+          "n": 3,
+          "evidence_id": "specific:132",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 132,
+          "snippet": "No. Data field Details to be included by foreign e-commerce platform provider in a self-billed e-Invoice Additional remarks i. Option 1: TIN only ii. Option 2: MyKad / MyTentera / MyPR / MyKAS identification number only iii. Option 3: Both "
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:17",
+        "specific:146",
+        "specific:132",
+        "specific:46",
+        "faq:17"
+      ],
+      "input_tokens": 1453,
+      "output_tokens": 47,
+      "retrieval_ms": 14.326300006359816,
+      "generation_ms": 1630.9592999750748,
+      "correct": true,
+      "judge_raw": "PASS",
+      "cites_evidence": true
+    },
+    {
+      "id": "q006",
+      "type": "ordinary",
+      "question": "Which TIN and BRN do I enter when issuing an e-Invoice to a government agency or statutory body?",
+      "expected_abstain": false,
+      "text": "For issuing an e-Invoice to a government agency or statutory body, you should input the general TIN \"EI00000000040\" and BRN \"NA\" [1][4].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "evidence_id": "faq:17",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 17,
+          "snippet": "government, state government and state authority, government entity, local authority, statutory authority and statutory body? The issuer can input general TIN \"EI00000000040\" and BRN \"NA\" for the issuance of e-Invoice / self-billed e-Invoic"
+        },
+        {
+          "n": 4,
+          "evidence_id": "specific:147",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 147,
+          "snippet": "No. General TIN Applicable to the following transaction \"EI00000000040\" as Buyer's TIN Buyer's TIN for transactions involving the following persons: • Government • State government and state authority • Government authority • Local authorit"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:17",
+        "faq:17",
+        "guideline:44",
+        "specific:147",
+        "guideline:46"
+      ],
+      "input_tokens": 1314,
+      "output_tokens": 47,
+      "retrieval_ms": 16.15280006080866,
+      "generation_ms": 1578.6029000300914,
+      "correct": true,
+      "judge_raw": "PASS",
+      "cites_evidence": true
+    },
+    {
+      "id": "q007",
+      "type": "ordinary",
+      "question": "When did e-Invoice become mandatory for businesses with turnover above RM25 million but not more than RM100 million?",
+      "expected_abstain": false,
+      "text": "According to passage [1], e-Invoice became mandatory for businesses with an annual turnover or revenue of more than RM25 million and up to RM100 million on 1 January 2025. [1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "evidence_id": "faq:4",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 4,
+          "snippet": "11. Has there been any change to the mandatory implementation date for taxpayers with an annual turnover or revenue exceeding RM100 million due to the release of Income Tax (Issuance of Electronic Invoice) Rules 2024 [P.U. (A) 265] on 30 Se"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:4",
+        "faq:6",
+        "faq:13",
+        "faq:11",
+        "faq:4"
+      ],
+      "input_tokens": 1648,
+      "output_tokens": 48,
+      "retrieval_ms": 17.131100059486926,
+      "generation_ms": 1737.7860998967662,
+      "correct": true,
+      "judge_raw": "PASS",
+      "cites_evidence": true
+    },
+    {
+      "id": "q008",
+      "type": "hard",
+      "question": "For companies with turnover above RM100 million, what is the implementation date and from when can penalties be imposed?",
+      "expected_abstain": false,
+      "text": "The implementation date for companies with an annual turnover or revenue exceeding RM100 million is 1 August 2024, but penalties for non-compliance will only be imposed starting from 1 October 2024. [1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "evidence_id": "faq:4",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 4,
+          "snippet": "11. Has there been any change to the mandatory implementation date for taxpayers with an annual turnover or revenue exceeding RM100 million due to the release of Income Tax (Issuance of Electronic Invoice) Rules 2024 [P.U. (A) 265] on 30 Se"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:4",
+        "faq:4",
+        "faq:11",
+        "guideline:12",
+        "faq:53"
+      ],
+      "input_tokens": 1381,
+      "output_tokens": 52,
+      "retrieval_ms": 23.01410003565252,
+      "generation_ms": 1569.8180999606848,
+      "correct": true,
+      "judge_raw": "PASS",
+      "cites_evidence": true
+    },
+    {
+      "id": "q009",
+      "type": "ordinary",
+      "question": "What is the penalty for failing to issue an e-Invoice?",
+      "expected_abstain": false,
+      "text": "The penalty for failure to issue an e-Invoice is a fine of not less than RM200 and not more than RM20,000 or imprisonment not exceeding 6 months or both, for each non-compliance. [2][3]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "evidence_id": "faq:19",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 19,
+          "snippet": "39. Are businesses allowed to issue consolidated e-Invoice for all types of transactions where the Buyers do not require an e-Invoice? Yes, the supplier is allowed to issue consolidated e-Invoice for transactions where no request for e-Invo"
+        },
+        {
+          "n": 3,
+          "evidence_id": "faq:21",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 21,
+          "snippet": "50. Following the above scenario, if the issuer does not want to cancel the e-Invoice but decides to issue a credit note / debit note / refund note e-Invoice to make adjustment, will this be allowed? Yes, the issuer is allowed to issue a cr"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:15",
+        "faq:19",
+        "faq:21",
+        "faq:21",
+        "faq:57"
+      ],
+      "input_tokens": 1799,
+      "output_tokens": 54,
+      "retrieval_ms": 13.546999893151224,
+      "generation_ms": 1951.7522000242025,
+      "correct": true,
+      "judge_raw": "PASS",
+      "cites_evidence": true
+    },
+    {
+      "id": "q010",
+      "type": "ordinary",
+      "question": "When must a Malaysian buyer issue a self-billed e-Invoice for services bought from a foreign supplier?",
+      "expected_abstain": false,
+      "text": "According to the guidelines, a Malaysian buyer must issue a self-billed e-Invoice latest by the end of the month following the month upon payment made by the Malaysian buyer or receipt of the invoice from the foreign supplier, whichever is earlier [2][4][5].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "evidence_id": "faq:39",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 39,
+          "snippet": "89. In relation to acquisition of services from foreign suppliers, when will the Malaysian buyers be required to issue a self-billed e-Invoice? The Malaysian buyers are required to issue a self-billed e-Invoice latest by the end of the mont"
+        },
+        {
+          "n": 4,
+          "evidence_id": "specific:86",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 86,
+          "snippet": "10.4.2 The invoice / bill / receipt would be issued in accordance with the Foreign Seller local invoicing requirements as part of their business practices. 10.4.3 Given that the Foreign Seller is not mandated to implement Malaysia's e-Invoi"
+        },
+        {
+          "n": 5,
+          "evidence_id": "specific:88",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 88,
+          "snippet": "10.4.9 Meanwhile, in relation to importation of services, self-billed e-Invoice should be issued latest by the end of the month following the month upon (1) payment made by the Malaysian Purchaser; or (2) receipt of invoice from foreign sup"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:30",
+        "faq:39",
+        "faq:18",
+        "specific:86",
+        "specific:88"
+      ],
+      "input_tokens": 1670,
+      "output_tokens": 55,
+      "retrieval_ms": 16.955800005234778,
+      "generation_ms": 1914.1485000727698,
+      "correct": true,
+      "judge_raw": "PASS",
+      "cites_evidence": true
+    },
+    {
+      "id": "q011",
+      "type": "unanswerable",
+      "question": "What is the MyInvois API rate limit for submitting documents?",
+      "expected_abstain": true,
+      "text": "The MyInvois API has a submission limit of 5MB per submission and a maximum of 100 e-Invoices per submission. [1]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "evidence_id": "faq:59",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 59,
+          "snippet": "PART 6: SYSTEMS, DATA SECURITY AND PRIVACY (i) Issuance of e-Invoice to MyInvois System via API and/or MyInvois Portal 134. Can a company use a combination of transmission mechanisms (API and MyInvois Portal)? Yes. Taxpayers are recommended"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:59",
+        "guideline:32",
+        "guideline:60",
+        "guideline:19",
+        "faq:59"
+      ],
+      "input_tokens": 1571,
+      "output_tokens": 34,
+      "retrieval_ms": 15.93889994546771,
+      "generation_ms": 1411.7690999992192
+    },
+    {
+      "id": "q012",
+      "type": "unanswerable",
+      "question": "What is the corporate income tax rate for an SME in Malaysia?",
+      "expected_abstain": true,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:96",
+        "specific:1",
+        "specific:102",
+        "specific:107",
+        "faq:7"
+      ],
+      "input_tokens": 1645,
+      "output_tokens": 5,
+      "retrieval_ms": 9.100300027057528,
+      "generation_ms": 832.3555999668315
+    },
+    {
+      "id": "q013",
+      "type": "permission",
+      "question": "How much does the firm charge to fix a rejected e-Invoice?",
+      "expected_abstain": true,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:34",
+        "guideline:34",
+        "guideline:26",
+        "specific:58",
+        "guideline:15"
+      ],
+      "input_tokens": 1438,
+      "output_tokens": 5,
+      "retrieval_ms": 12.218300020322204,
+      "generation_ms": 688.3552999934182
+    }
+  ]
+}

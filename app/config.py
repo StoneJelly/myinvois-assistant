@@ -15,7 +15,29 @@ class Settings(BaseSettings):
     chunk_words: int = 220
     chunk_overlap: int = 40
 
+    # Retrieval
+    embed_model: str = "BAAI/bge-small-en-v1.5"
+    retriever: str = "hybrid"
     top_k: int = 5
+    rrf_k: int = 60
+
+    # LLM: any OpenAI-compatible endpoint (Ollama locally, Gemini/Groq for the hosted demo).
+    llm_base_url: str = "http://localhost:11434/v1"
+    llm_api_key: str = "ollama"
+    llm_model: str = "qwen2.5:7b"
+    # Correctness grader; empty = llm_model. qwen3:4b was tried and rejected as a judge:
+    # it ran out of tokens while reasoning or failed correct answers (see README).
+    judge_model: str = "qwen2.5:7b"
+    # Includes hidden reasoning tokens for thinking models such as qwen3.
+    llm_max_tokens: int = 1500
+    # USD per 1M tokens, for cost reporting. Local models are 0; set these for paid/free-tier APIs.
+    llm_input_price: float = 0.0
+    llm_output_price: float = 0.0
+
+    # API keys decide the caller's role server-side; the client never sends its own role.
+    # Defaults are for local dev only; override in .env / host secrets.
+    client_api_key: str = "dev-client-key"
+    staff_api_key: str = "dev-staff-key"
 
     @property
     def chunks_path(self) -> Path:
@@ -24,6 +46,10 @@ class Settings(BaseSettings):
     @property
     def manifest_path(self) -> Path:
         return self.processed_dir / "manifest.json"
+
+    @property
+    def chroma_dir(self) -> Path:
+        return self.processed_dir / "chroma"
 
 
 settings = Settings()
