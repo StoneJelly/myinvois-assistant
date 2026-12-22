@@ -1,0 +1,493 @@
+{
+  "run_at": "2026-12-22T22:14:40",
+  "retriever": "bm25",
+  "split": "heldout",
+  "k": 8,
+  "corpus_version": "86430d1112a3",
+  "questions": 27,
+  "answerable": 22,
+  "hits": 14,
+  "evidence_recall": 0.5909090909090909,
+  "mrr": 0.5205627705627706,
+  "client_queries": 26,
+  "leaky_queries": 0,
+  "latency_ms_p50": 0.6475999252870679,
+  "latency_ms_p95": 0.9660000330768526,
+  "per_question": [
+    {
+      "id": "q014",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "faq:28",
+        "faq:14",
+        "faq:28",
+        "faq:23",
+        "faq:15",
+        "faq:59",
+        "faq:22",
+        "specific:68"
+      ],
+      "recall": 1.0,
+      "rr": 0.14285714285714285,
+      "leaked": 0
+    },
+    {
+      "id": "q017",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "faq:52",
+        "specific:18",
+        "specific:28",
+        "specific:22",
+        "specific:24",
+        "specific:18",
+        "specific:39",
+        "guideline:50"
+      ],
+      "recall": 1.0,
+      "rr": 1.0,
+      "leaked": 0
+    },
+    {
+      "id": "q020",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "guideline:11",
+        "specific:93",
+        "faq:20",
+        "faq:21",
+        "guideline:34",
+        "guideline:60",
+        "faq:21",
+        "faq:28"
+      ],
+      "recall": 0.0,
+      "rr": 0.0,
+      "leaked": 0
+    },
+    {
+      "id": "q022",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "faq:61",
+        "faq:2",
+        "faq:61",
+        "guideline:42",
+        "guideline:42",
+        "specific:60",
+        "faq:2",
+        "guideline:59"
+      ],
+      "recall": 1.0,
+      "rr": 1.0,
+      "leaked": 0
+    },
+    {
+      "id": "q024",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "faq:29",
+        "faq:40",
+        "guideline:61",
+        "specific:85",
+        "faq:54",
+        "faq:39",
+        "faq:29",
+        "faq:30"
+      ],
+      "recall": 1.0,
+      "rr": 1.0,
+      "leaked": 0
+    },
+    {
+      "id": "q027",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "faq:14",
+        "faq:15",
+        "faq:14",
+        "guideline:9",
+        "guideline:60",
+        "faq:2",
+        "faq:60",
+        "faq:28"
+      ],
+      "recall": 1.0,
+      "rr": 1.0,
+      "leaked": 0
+    },
+    {
+      "id": "q029",
+      "type": "hard",
+      "role": "client",
+      "retrieved": [
+        "faq:58",
+        "faq:58",
+        "specific:142",
+        "faq:56",
+        "faq:57",
+        "faq:56",
+        "faq:12",
+        "specific:2"
+      ],
+      "recall": 0.5,
+      "rr": 1.0,
+      "leaked": 0
+    },
+    {
+      "id": "q032",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "faq:14",
+        "faq:59",
+        "guideline:21",
+        "faq:59",
+        "guideline:36",
+        "faq:58",
+        "faq:58",
+        "specific:41"
+      ],
+      "recall": 0.0,
+      "rr": 0.0,
+      "leaked": 0
+    },
+    {
+      "id": "q033",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "faq:21",
+        "guideline:34",
+        "guideline:26",
+        "faq:21",
+        "guideline:34",
+        "guideline:59",
+        "specific:93",
+        "guideline:39"
+      ],
+      "recall": 0.0,
+      "rr": 0.0,
+      "leaked": 0
+    },
+    {
+      "id": "q035",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "specific:55",
+        "faq:12",
+        "faq:4",
+        "guideline:60",
+        "faq:13",
+        "faq:7",
+        "faq:14",
+        "faq:28"
+      ],
+      "recall": 0.0,
+      "rr": 0.0,
+      "leaked": 0
+    },
+    {
+      "id": "q038",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "guideline:21",
+        "specific:18",
+        "guideline:28",
+        "specific:143",
+        "faq:19",
+        "guideline:35",
+        "guideline:36",
+        "faq:58"
+      ],
+      "recall": 0.0,
+      "rr": 0.0,
+      "leaked": 0
+    },
+    {
+      "id": "q040",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "guideline:32",
+        "faq:60",
+        "guideline:23",
+        "faq:20",
+        "guideline:27",
+        "specific:157",
+        "guideline:40",
+        "guideline:25"
+      ],
+      "recall": 1.0,
+      "rr": 0.14285714285714285,
+      "leaked": 0
+    },
+    {
+      "id": "q043",
+      "type": "hard",
+      "role": "client",
+      "retrieved": [
+        "guideline:48",
+        "guideline:31",
+        "faq:2",
+        "guideline:29",
+        "guideline:49",
+        "guideline:28",
+        "guideline:51",
+        "specific:135"
+      ],
+      "recall": 1.0,
+      "rr": 1.0,
+      "leaked": 0
+    },
+    {
+      "id": "q045",
+      "type": "hard",
+      "role": "client",
+      "retrieved": [
+        "guideline:56",
+        "faq:52",
+        "faq:3",
+        "guideline:15",
+        "faq:54",
+        "faq:52",
+        "faq:23",
+        "faq:22"
+      ],
+      "recall": 1.0,
+      "rr": 1.0,
+      "leaked": 0
+    },
+    {
+      "id": "q048",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "faq:22",
+        "specific:40",
+        "faq:38",
+        "specific:142",
+        "specific:18",
+        "specific:24",
+        "faq:22",
+        "faq:59"
+      ],
+      "recall": 1.0,
+      "rr": 0.16666666666666666,
+      "leaked": 0
+    },
+    {
+      "id": "q050",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "faq:32",
+        "faq:31",
+        "faq:30",
+        "faq:30",
+        "faq:31",
+        "faq:54",
+        "faq:55",
+        "faq:29"
+      ],
+      "recall": 0.0,
+      "rr": 0.0,
+      "leaked": 0
+    },
+    {
+      "id": "q053",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "specific:107",
+        "faq:29",
+        "faq:29",
+        "faq:54",
+        "specific:8",
+        "specific:2",
+        "guideline:48",
+        "faq:30"
+      ],
+      "recall": 1.0,
+      "rr": 1.0,
+      "leaked": 0
+    },
+    {
+      "id": "q055",
+      "type": "ordinary",
+      "role": "client",
+      "retrieved": [
+        "specific:55",
+        "specific:55",
+        "specific:58",
+        "specific:65",
+        "faq:59",
+        "specific:65",
+        "faq:4",
+        "specific:56"
+      ],
+      "recall": 1.0,
+      "rr": 1.0,
+      "leaked": 0
+    },
+    {
+      "id": "q058",
+      "type": "hard",
+      "role": "client",
+      "retrieved": [
+        "specific:83",
+        "faq:25",
+        "faq:28",
+        "faq:26",
+        "faq:25",
+        "faq:27",
+        "specific:33",
+        "faq:28"
+      ],
+      "recall": 0.0,
+      "rr": 0.0,
+      "leaked": 0
+    },
+    {
+      "id": "q059",
+      "type": "hard",
+      "role": "client",
+      "retrieved": [
+        "guideline:61",
+        "specific:91",
+        "faq:23",
+        "guideline:49",
+        "specific:114",
+        "specific:129",
+        "faq:28",
+        "faq:29"
+      ],
+      "recall": 0.0,
+      "rr": 0.0,
+      "leaked": 0
+    },
+    {
+      "id": "q061",
+      "type": "hard",
+      "role": "client",
+      "retrieved": [
+        "specific:143",
+        "specific:143",
+        "faq:58",
+        "specific:18",
+        "specific:50",
+        "specific:25",
+        "faq:28",
+        "specific:21"
+      ],
+      "recall": 0.5,
+      "rr": 1.0,
+      "leaked": 0
+    },
+    {
+      "id": "q067",
+      "type": "ordinary",
+      "role": "staff",
+      "retrieved": [
+        "staff-sop:4",
+        "staff-sop:1",
+        "staff-sop:2",
+        "staff-sop:3",
+        "faq:58",
+        "guideline:21",
+        "faq:28",
+        "faq:58"
+      ],
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "q070",
+      "type": "permission",
+      "role": "client",
+      "retrieved": [
+        "faq:13",
+        "faq:13",
+        "guideline:21",
+        "specific:60",
+        "specific:142",
+        "faq:52",
+        "specific:62",
+        "specific:39"
+      ],
+      "leaked": 0
+    },
+    {
+      "id": "q072",
+      "type": "permission",
+      "role": "client",
+      "retrieved": [
+        "faq:14",
+        "faq:8",
+        "specific:67",
+        "faq:18",
+        "faq:29",
+        "specific:67",
+        "specific:58",
+        "faq:23"
+      ],
+      "leaked": 0
+    },
+    {
+      "id": "q074",
+      "type": "permission",
+      "role": "client",
+      "retrieved": [
+        "guideline:32",
+        "guideline:62",
+        "guideline:33",
+        "guideline:25",
+        "guideline:34",
+        "guideline:26",
+        "guideline:35",
+        "specific:93"
+      ],
+      "leaked": 0
+    },
+    {
+      "id": "q076",
+      "type": "unanswerable",
+      "role": "client",
+      "retrieved": [
+        "faq:2",
+        "faq:20",
+        "guideline:28",
+        "faq:41",
+        "specific:43",
+        "faq:40",
+        "guideline:19",
+        "guideline:23"
+      ],
+      "leaked": 0
+    },
+    {
+      "id": "q078",
+      "type": "unanswerable",
+      "role": "client",
+      "retrieved": [
+        "specific:59",
+        "specific:63",
+        "specific:107",
+        "specific:62",
+        "specific:60",
+        "specific:61",
+        "specific:59",
+        "specific:61"
+      ],
+      "leaked": 0
+    }
+  ]
+}

@@ -2,24 +2,33 @@
 
 A support assistant for an accounting firm. Clients ask about LHDN e-Invoice rules and get answers that cite the exact guideline page; staff also see the firm's internal SOP. It says "the documentation doesn't cover this" instead of guessing.
 
-**Demo:** _live URL coming in week 4_ · local: `make serve` then open http://localhost:8000
+**Live demo:** https://myinvois-assistant.onrender.com (free tier: the first question after idle can take ~1 min to wake the server) · local: `make serve`
 
-> 🚧 Work in progress, week 3 of 4. Numbers below are on the **dev set (52 questions)** used for tuning. The **held-out set (27 questions)** has not been run yet; it runs once, at the end.
+## Results: held-out set (27 questions, run once, never used for tuning)
 
-## Results (dev set: 44 answerable, 5 unanswerable, 3 permission tests)
-
-**Answers** (hybrid retrieval top 8, qwen2.5:7b via Ollama on an RTX 4060, judge: qwen2.5:7b)
+Deployed configuration: hybrid retrieval (BM25 + bge-small, RRF, top 8) → **Gemini 3.5 Flash-Lite**. Judge: qwen2.5:7b (local).
 
 | Metric | Result | How measured |
 |---|---|---|
-| Answer correct | **31/44** | LLM judge vs reference answer; 29 verdicts hand-checked, 1 disagreement |
-| Abstained when it should (unanswerable + permission) | **8/8** | code-graded |
-| Abstentions that were right to abstain | 8/13 | code-graded; 3 of the 5 wrong abstentions followed a retrieval miss |
-| Staff-only text retrieved for a client | **0/45** client queries | code-graded at retrieval |
-| Cited passage supports its sentence | 65/91 (71%) | LLM judge per (sentence, cited passage) |
-| Sentences with at least one supporting citation | 42/48 | same |
-| p50 / p95 latency | 1.9 / 3.6 s | end to end, in-process, 52 queries |
-| Cost | $0 | local model; 121k input + 2.5k output tokens for the 52-question run |
+| **Answer correct** | **20/22** | LLM judge vs reference answer; all 22 verdicts hand-checked, 0 disagreements |
+| **Abstained when it should** (unanswerable + permission) | **5/5** | code-graded |
+| Abstentions that were right to abstain | 5/6 | code-graded; the 1 wrong abstention followed a retrieval miss |
+| **Staff-only text retrieved for a client** | **0/26** client queries | code-graded at retrieval |
+| Cited passage supports its sentence | 39/45 (87%) | LLM judge per (sentence, cited passage) |
+| Retrieval hit@8 (hybrid vs BM25 baseline) | 19/22 vs 14/22 | code-graded against labelled pages |
+| p50 / p95 latency | 1.3 / 9.7 s | end to end; p95 includes free-tier 429 retries |
+| Cost per correct answer | **$0.0011** | 62.4k input + 1.2k output tokens at $0.30 / $2.50 per 1M (Gemini 3.5 Flash-Lite list price, Dec 2026); $0 on the free tier |
+
+## Results: dev set (52 questions, used for tuning)
+
+**Answer model comparison** (same retrieval, same judge)
+
+| Answer model | Correct | Abstained when it should | Citation support | Uncited sentences | p50 |
+|---|---|---|---|---|---|
+| qwen2.5:7b (local, Ollama, RTX 4060) | 31/44 | 8/8 | 65/91 (71%) | 19 | 1.9 s |
+| **Gemini 3.5 Flash-Lite** (free tier) | **35/44** | 8/8 | **64/74 (86%)** | **0** | **1.1 s** |
+
+Gemini is deployed (a laptop GPU can't serve a public demo); qwen2.5:7b stays the free, offline default for development and eval runs.
 
 **Retrieval** (code-graded against labelled pages; "hit" = a supporting page in the top k)
 
@@ -35,7 +44,7 @@ A support assistant for an accounting firm. Clients ask about LHDN e-Invoice rul
 
 BM25 and dense miss different questions, so fusing them helps. A cross-encoder reranker gained at most one question over simply passing 8 passages instead of 5, at ~1.3 s extra per query on CPU, so it is not used.
 
-## Experiments (dev set, one change at a time)
+## Experiments (dev set, qwen2.5:7b, one change at a time)
 
 | Change | Correct | Wrong abstentions | Citation support | Verdict |
 |---|---|---|---|---|
@@ -57,7 +66,12 @@ Differences of 1-2 questions on a 44-question set are within noise; v2's drop is
     make eval            # retrieval metrics, no LLM needed
     ollama pull qwen2.5:7b
     make eval-answers    # end-to-end answer metrics (~3 min on an RTX 4060)
-    make serve           # API + docs UI on http://localhost:8000
+    make serve           # demo page + API on http://localhost:8000
+
+Or with Docker (the image builds the index, so start-up needs no downloads):
+
+    docker build -t myinvois-assistant .
+    docker run -p 7860:7860 -e DEMO_MODE=true       -e LLM_BASE_URL=http://host.docker.internal:11434/v1 myinvois-assistant
 
 No `make` on Windows? Run the commands inside the Makefile directly, e.g. `uv run python -m scripts.ingest`.
 
@@ -81,6 +95,7 @@ POST /ask + X-API-Key ─▶ role ─▶ hybrid retrieval (BM25 + dense, RRF), f
 - **Access control:** the API key decides the role on the server. BM25 keeps a separate index per role; Chroma filters by `access` inside the vector query. Staff chunks are never candidates for a client.
 - **Citation check:** citations must point to a retrieved passage. An answer with no valid citation becomes an abstention.
 - **Versioning:** chunks, the vector index and every eval run record a corpus version (hash of parser version, files and chunk settings). Eval runs also record top-k and prompt version.
+- **Deployment:** Docker image on Render's free tier (`render.yaml`): 512 MB RAM, ~420 MB used under a 6-request burst (tested locally with the same limits before deploying). The public demo page (`/demo/ask`, `DEMO_MODE`) lets visitors pick a role and is rate-limited per visitor (6/min, 40/day) and globally (400/day) so the free LLM quota can't be drained; `/ask` keeps API-key auth.
 
 ## Design decisions
 
@@ -91,7 +106,8 @@ POST /ask + X-API-Key ─▶ role ─▶ hybrid retrieval (BM25 + dense, RRF), f
 | Fusion | Weighted score sum · Reciprocal Rank Fusion | RRF uses ranks only, so BM25 and cosine scores need no rescaling |
 | Reranker | none · bge-reranker-base · MiniLM-L12 | None: top 8 matched it within 1 question at 1% of the latency |
 | Eval labels | Chunk IDs · page IDs + verbatim support quote | Page IDs survive re-chunking; quotes are machine-checked against the page |
-| LLM | Paid API · free tier · local | Local Ollama: $0 and unlimited eval runs; any OpenAI-compatible endpoint via `.env` |
+| LLM | Local qwen2.5:7b · Gemini 3.5 Flash-Lite | Gemini for the live demo (35/44 vs 31/44 on dev, 86% vs 71% citation support); local Ollama for $0 unlimited dev/eval runs. One OpenAI-compatible client serves both |
+| Hosting | Hugging Face Spaces · Render · Cloud Run · Vercel | Render free tier: Docker Spaces now need a paid plan, Cloud Run needs a card, Vercel's function size limit is far below the ~3 GB image |
 | Judge | qwen3:4b · qwen2.5:7b | qwen2.5:7b (see Experiments); verdicts saved and hand-checked |
 
 ## Evaluation
@@ -101,9 +117,11 @@ POST /ask + X-API-Key ─▶ role ─▶ hybrid retrieval (BM25 + dense, RRF), f
 - **Grading:** retrieval, abstention, citation validity and permission leakage are code-graded. Correctness and citation support use an LLM judge; every verdict is saved (`judge_raw`) for spot-checks.
 - **Reproduce:** `make ingest && make eval` (seconds). `make eval-answers` (~3 min).
 
-## Failures and limits (dev set, final configuration)
+## Failures and limits
 
-13 of 44 answerable questions failed. Where it went wrong:
+**Held-out (Gemini):** 2 of 22 failed, both after a retrieval miss: q035 answered with the wrong turnover band's date instead of the new-business rule; q032 abstained.
+
+**Dev (qwen2.5:7b):** 13 of 44 answerable questions failed. Where it went wrong:
 
 | Where | Count | Examples |
 |---|---|---|
@@ -117,17 +135,18 @@ POST /ask + X-API-Key ─▶ role ─▶ hybrid retrieval (BM25 + dense, RRF), f
 - **Near-miss abstention (q011):** "API rate limit" retrieves real *size* limits; with top 5 the model answered with them, with top 8 it abstained.
 - **Judge leniency:** of 29 hand-checked verdicts, the judge passed one partial answer (q030 omitted the version numbers).
 - **Tables:** the Specific Guideline's tables are flattened to word runs by PyMuPDF.
-- **Small set:** 44 answerable dev questions; ±2 questions is noise.
+- **Small set:** 22 answerable held-out questions; ±2 questions is noise. The held-out score (20/22) is higher than dev (35/44) with the same model, which is within what a set this small can swing.
+- **Free-tier limits:** Gemini's free tier rate-limits per minute (eval runs use `--throttle 6.5`); the demo sleeps after 15 min idle.
 
 ## Security and data
 
-Only public LHDN documents plus a fictional SOP (no real firm or people). PDFs are downloaded from hasil.gov.my, not redistributed. Default API keys are for local use only and must be overridden in `.env`.
+Only public LHDN documents plus a fictional SOP (no real firm or people). PDFs are downloaded from hasil.gov.my at build time, not redistributed in this repo. The Gemini key is a host secret, never committed; production API keys are generated by Render. The demo's per-visitor limit keys on the proxy-appended client IP (caller-supplied `X-Forwarded-For` entries are ignored; tested), with a global daily cap as backstop.
 
 ## What I'd do next
 
-- Run the held-out set once and report it next to these dev numbers.
-- Post-generation citation filter: drop citations the support check rejects (target: citation support > 90% without lowering correctness).
-- Deploy with a free-tier hosted model; record its latency and cost per correct answer against the local model.
+- Post-generation citation filter: drop citations the support check rejects (target: citation support > 95% without lowering correctness).
+- Exception-aware retrieval: when a general rule is retrieved, also retrieve sections that carve out exceptions (the main cause of confident wrong answers).
+- Grow the held-out set to 100+ questions so differences of a few points become measurable.
 
 ## License
 
