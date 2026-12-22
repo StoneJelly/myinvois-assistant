@@ -18,8 +18,10 @@ class Settings(BaseSettings):
     # Retrieval
     embed_model: str = "BAAI/bge-small-en-v1.5"
     retriever: str = "hybrid"
-    top_k: int = 5
+    top_k: int = 8
     rrf_k: int = 60
+    rerank_model: str = "BAAI/bge-reranker-base"
+    rerank_pool: int = 20
 
     # LLM: any OpenAI-compatible endpoint (Ollama locally, Gemini/Groq for the hosted demo).
     llm_base_url: str = "http://localhost:11434/v1"

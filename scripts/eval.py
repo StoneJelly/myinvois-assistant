@@ -1,7 +1,8 @@
 """Retrieval eval: hit@k, evidence recall@k, MRR, permission leakage, latency.
 
-Usage: python -m scripts.eval [--split dev|heldout|all] [--retriever bm25|dense|hybrid] [-k 5]
-Answer-level metrics (correctness, citation support, abstention) arrive in week 2.
+Usage: python -m scripts.eval [--split dev|heldout|all] [--retriever NAME] [-k 5]
+Retrievers: bm25, dense, hybrid, rerank.
+Answer-level metrics live in scripts.eval_answers.
 """
 
 import argparse
@@ -17,7 +18,7 @@ from app.retrieval import Retriever, make_retriever
 
 QUESTIONS_PATH = ROOT / "eval" / "questions.jsonl"
 RESULTS_DIR = ROOT / "eval" / "results"
-RETRIEVERS = ("bm25", "dense", "hybrid")
+RETRIEVERS = ("bm25", "dense", "hybrid", "rerank")
 
 
 def load_questions(path: Path, split: str) -> list[dict]:

@@ -9,6 +9,7 @@ from typing import Protocol
 import chromadb
 import numpy as np
 from fastembed import TextEmbedding
+from fastembed.rerank.cross_encoder import TextCrossEncoder
 from rank_bm25 import BM25Okapi
 
 from app.corpus import Chunk
@@ -150,12 +151,40 @@ class HybridRetriever:
         return [Hit(chunks[cid], fused[cid]) for cid in ranked]
 
 
+@cache
+def cross_encoder(model_name: str) -> TextCrossEncoder:
+    return TextCrossEncoder(model_name)
+
+
+class RerankRetriever:
+    """Fetch a wide candidate pool, then re-score each (query, passage) with a cross-encoder."""
+
+    name = "rerank"
+
+    def __init__(self, base: Retriever, model_name: str, pool: int = 20):
+        self._base = base
+        self._model_name = model_name
+        self._pool = pool
+
+    def search(self, query: str, role: str, k: int) -> list[Hit]:
+        candidates = self._base.search(query, role, self._pool)
+        if not candidates:
+            return []
+        scores = list(cross_encoder(self._model_name).rerank(
+            query, [h.chunk.text for h in candidates]))
+        ranked = sorted(zip(candidates, scores, strict=True), key=lambda x: x[1], reverse=True)
+        return [Hit(h.chunk, float(score)) for h, score in ranked[:k]]
+
+
 def make_retriever(name: str, chunks: list[Chunk], settings) -> Retriever:
     if name == "bm25":
         return BM25Retriever(chunks)
     dense = DenseRetriever(chunks, settings.chroma_dir, settings.embed_model)
     if name == "dense":
         return dense
+    hybrid = HybridRetriever(BM25Retriever(chunks), dense, settings.rrf_k)
     if name == "hybrid":
-        return HybridRetriever(BM25Retriever(chunks), dense, settings.rrf_k)
+        return hybrid
+    if name == "rerank":
+        return RerankRetriever(hybrid, settings.rerank_model, settings.rerank_pool)
     raise ValueError(f"Unknown retriever: {name}")

@@ -36,6 +36,7 @@ class AskRequest(BaseModel):
 
 class CitationOut(BaseModel):
     n: int
+    chunk_id: str
     evidence_id: str
     title: str
     page: int

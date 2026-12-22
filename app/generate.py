@@ -11,6 +11,10 @@ from app.retrieval import Hit, Retriever
 ABSTAIN_TOKEN = "INSUFFICIENT_CONTEXT"
 ABSTAIN_MESSAGE = "The documentation doesn't cover this."
 
+# Prompt experiments on the dev set (README, "Experiments"): v2 (refuse if passages are only
+# related) over-refused; v3 (precise-citation rule) cited better but refused more. v1 kept.
+PROMPT_VERSION = "v1"
+
 SYSTEM_PROMPT = f"""You answer questions about Malaysia's e-Invoice rules for an accounting firm.
 
 Rules:
@@ -26,6 +30,7 @@ _CITE_RE = re.compile(r"\[(\d+)\]")
 @dataclass(frozen=True)
 class Citation:
     n: int
+    chunk_id: str
     evidence_id: str
     title: str
     page: int
@@ -73,7 +78,7 @@ def parse_answer(raw: str, hits: list[Hit]) -> Answer:
                       invalid_citations=invalid, retrieved=retrieved)
 
     citations = [
-        Citation(n, hits[n - 1].chunk.evidence_id, hits[n - 1].chunk.title,
+        Citation(n, hits[n - 1].chunk.id, hits[n - 1].chunk.evidence_id, hits[n - 1].chunk.title,
                  hits[n - 1].chunk.page, hits[n - 1].chunk.text[:240])
         for n in valid
     ]
