@@ -1,0 +1,22 @@
+# Render Blueprint: free web service built from the Dockerfile.
+# Free tier: 512 MB RAM, sleeps after 15 min idle (first request then takes ~1 min).
+services:
+  - type: web
+    name: myinvois-assistant
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai/
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DEMO_MODE
+        value: "true"
+      - key: LLM_API_KEY
+        sync: false # entered in the Render dashboard, never committed
+      - key: CLIENT_API_KEY
+        generateValue: true
+      - key: STAFF_API_KEY
+        generateValue: true

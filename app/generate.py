@@ -122,6 +122,7 @@ def build_assistant(settings) -> Assistant:
     from app.retrieval import make_retriever
 
     retriever = make_retriever(settings.retriever, load_chunks(settings.chunks_path), settings)
-    client = OpenAI(base_url=settings.llm_base_url, api_key=settings.llm_api_key)
+    client = OpenAI(base_url=settings.llm_base_url, api_key=settings.llm_api_key,
+                    max_retries=settings.llm_max_retries)
     return Assistant(retriever, client, settings.llm_model, settings.top_k,
                      settings.llm_max_tokens)

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyInvois Assistant</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #e3e2dd;
+    --accent: #1f5f8b; --accent-soft: #e6eff6; --warn: #8a5a00; --warn-soft: #fbf1dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514; --card: #1e1e1c; --text: #ececea; --muted: #9b9b95; --line: #33332f;
+      --accent: #7fb6dc; --accent-soft: #1d2b36; --warn: #e3b45c; --warn-soft: #2d2617;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .roles { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+  .roles span { color: var(--muted); font-size: .9rem; }
+  .role { border: 1px solid var(--line); background: transparent; color: var(--text);
+          padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .9rem; }
+  .role[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--card); }
+  textarea { width: 100%; min-height: 80px; resize: vertical; padding: 10px; font: inherit;
+             border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+  button.ask { background: var(--accent); color: var(--card); border: 0; border-radius: 8px;
+               padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.ask:disabled { opacity: .6; cursor: wait; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .examples button { border: 1px dashed var(--line); background: transparent; color: var(--muted);
+                     border-radius: 6px; padding: 4px 10px; font: inherit; font-size: .85rem; cursor: pointer; }
+  #result { margin-top: 20px; }
+  .answer { font-size: 1.05rem; }
+  .abstain { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .cites { margin-top: 14px; display: grid; gap: 8px; }
+  .cite { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 8px 12px; border-radius: 0 6px 6px 0; }
+  .cite b { font-size: .9rem; }
+  .cite p { margin: 4px 0 0; font-size: .88rem; color: var(--muted); }
+  .meta { color: var(--muted); font-size: .82rem; margin-top: 10px; }
+  .error { color: var(--warn); }
+  footer { color: var(--muted); font-size: .85rem; margin-top: 32px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>MyInvois Assistant</h1>
+  <p class="sub">Answers questions on Malaysia's e-Invoice rules from LHDN's official guidelines, cites the page,
+    and says when the documents don't cover something.</p>
+
+  <div class="card">
+    <div class="roles" role="group" aria-label="Demo role">
+      <span>Ask as (demo only):</span>
+      <button class="role" data-role="client" aria-pressed="true">Client</button>
+      <button class="role" data-role="staff" aria-pressed="false">Firm staff</button>
+    </div>
+    <label for="q" class="sub" style="display:block;margin:0 0 6px">Your question</label>
+    <textarea id="q" maxlength="500" placeholder="e.g. How long can a supplier cancel a validated e-Invoice?"></textarea>
+    <div class="row">
+      <span class="meta" id="hint">Staff can also see the (fictional) firm's internal SOP. Clients can't.</span>
+      <button class="ask" id="ask">Ask</button>
+    </div>
+    <div class="examples" id="examples">
+      <button>How long can a supplier cancel a validated e-Invoice?</button>
+      <button>What TIN do I use for a foreign buyer with no Malaysian TIN?</button>
+      <button>How much does the firm charge to fix a rejected e-Invoice?</button>
+      <button>What is the SST rate on restaurant services?</button>
+    </div>
+  </div>
+
+  <div id="result" aria-live="polite"></div>
+
+  <footer>
+    Portfolio project, not tax advice. Source documents © LHDN. "Kirana &amp; Co." and its SOP are fictional.
+    · <a href="/docs">API docs</a>
+  </footer>
+</main>
+<script>
+  let role = "client";
+  const q = document.getElementById("q");
+  const askBtn = document.getElementById("ask");
+  const result = document.getElementById("result");
+
+  document.querySelectorAll(".role").forEach(btn => btn.addEventListener("click", () => {
+    role = btn.dataset.role;
+    document.querySelectorAll(".role").forEach(b => b.setAttribute("aria-pressed", b === btn));
+  }));
+  document.querySelectorAll("#examples button").forEach(btn => btn.addEventListener("click", () => {
+    q.value = btn.textContent; ask();
+  }));
+  askBtn.addEventListener("click", ask);
+  q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } });
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  async function ask() {
+    const question = q.value.trim();
+    if (question.length < 3) return;
+    askBtn.disabled = true; askBtn.textContent = "Thinking…";
+    result.replaceChildren();
+    try {
+      const res = await fetch("/demo/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, role }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Request failed");
+      render(data);
+    } catch (err) {
+      result.replaceChildren(el("p", "error", err.message));
+    } finally {
+      askBtn.disabled = false; askBtn.textContent = "Ask";
+    }
+  }
+
+  function render(data) {
+    const card = el("div", "card" + (data.abstained ? " abstain" : ""));
+    card.append(el("div", "answer", data.answer));
+    if (data.citations.length) {
+      const cites = el("div", "cites");
+      for (const c of data.citations) {
+        const item = el("div", "cite");
+        item.append(el("b", "", `[${c.n}] ${c.title}, page ${c.page}`));
+        item.append(el("p", "", c.snippet + "…"));
+        cites.append(item);
+      }
+      card.append(cites);
+    }
+    const secs = ((data.retrieval_ms + data.generation_ms) / 1000).toFixed(1);
+    card.append(el("div", "meta", `Asked as ${role} · ${secs}s`));
+    result.replaceChildren(card);
+  }
+</script>
+</body>
+</html>

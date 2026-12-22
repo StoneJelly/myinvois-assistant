@@ -50,3 +50,32 @@ def test_client_cannot_choose_its_own_role(client):
     c.post("/ask", json={"question": "fees?", "role": "staff"},
            headers={"X-API-Key": settings.client_api_key})
     assert fake.roles == ["client"]
+
+
+def test_root_serves_demo_page(client):
+    c, _ = client
+    r = c.get("/")
+    assert r.status_code == 200 and "MyInvois Assistant" in r.text
+
+
+def test_demo_endpoint_is_off_by_default(client, monkeypatch):
+    c, _ = client
+    monkeypatch.setattr(settings, "demo_mode", False)
+    assert c.post("/demo/ask", json={"question": "hello?"}).status_code == 404
+
+
+def test_demo_endpoint_uses_chosen_role_and_rate_limits(client, monkeypatch):
+    from app.ratelimit import RateLimiter
+
+    c, fake = client
+    monkeypatch.setattr(settings, "demo_mode", True)
+    monkeypatch.setattr(main, "limiter", RateLimiter(per_minute=1, per_day=10, global_per_day=10))
+    r = c.post("/demo/ask", json={"question": "fees?", "role": "staff"})
+    assert r.status_code == 200 and fake.roles == ["staff"]
+    assert c.post("/demo/ask", json={"question": "fees?"}).status_code == 429
+
+
+def test_demo_rejects_unknown_role(client, monkeypatch):
+    c, _ = client
+    monkeypatch.setattr(settings, "demo_mode", True)
+    assert c.post("/demo/ask", json={"question": "fees?", "role": "admin"}).status_code == 422

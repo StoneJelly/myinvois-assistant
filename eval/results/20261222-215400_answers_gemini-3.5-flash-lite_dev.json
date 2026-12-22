@@ -1,0 +1,2559 @@
+{
+  "run_at": "2026-12-22T21:54:00",
+  "split": "dev",
+  "retriever": "hybrid",
+  "top_k": 8,
+  "prompt_version": "v1",
+  "model": "gemini-3.5-flash-lite",
+  "judge_model": "qwen2.5:7b",
+  "corpus_version": "86430d1112a3",
+  "questions": 52,
+  "summary": {
+    "answer_correct": "35/44",
+    "cites_labelled_page": "35/37",
+    "abstention_precision": "8/15",
+    "abstention_recall": "8/8",
+    "citation_support": "64/74",
+    "claims_with_supporting_citation": "47/52",
+    "uncited_claims": 0,
+    "invalid_citations": 0,
+    "judge_no_verdict": 0,
+    "latency_s_p50": 1.1,
+    "latency_s_p95": 3.8,
+    "input_tokens": 121402,
+    "output_tokens": 2083,
+    "judge_tokens": 35685,
+    "cost_usd": 0.0,
+    "cost_per_correct_usd": 0.0
+  },
+  "per_question": [
+    {
+      "id": "q001",
+      "type": "ordinary",
+      "question": "How long does a supplier have to cancel an e-Invoice after it has been validated?",
+      "expected_abstain": false,
+      "text": "A supplier has 72 hours from the time of validation to cancel an e-Invoice [1][3][5].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "guideline:26:0",
+          "evidence_id": "guideline:26",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 26,
+          "snippet": "from the time of validation. e. If the Supplier did not accept the request for rejection initiated by the Buyer (or did not proceed to cancel the said e-Invoice), no cancellation would be allowed after the 72 hours have elapsed. Any amendme"
+        },
+        {
+          "n": 3,
+          "chunk_id": "guideline:34:0",
+          "evidence_id": "guideline:34",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 34,
+          "snippet": "c. Upon the Buyer initiating the rejection request, a notification will be sent to the Supplier. d. If the Supplier is satisfied / agreeable to the reason provided, the Supplier may proceed to cancel the said e-Invoice within 72 hours from "
+        },
+        {
+          "n": 5,
+          "chunk_id": "faq:20:0",
+          "evidence_id": "faq:20",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 20,
+          "snippet": "(v) Sharing of e-Invoices 45. Does IRBM provide a standard visual representation template for suppliers to share the e-Invoices to buyers upon IRBM's validation? Taxpayers are allowed to adopt any format for the visual representation of the"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:26",
+        "guideline:25",
+        "guideline:34",
+        "guideline:33",
+        "faq:20",
+        "faq:20",
+        "faq:19",
+        "guideline:34"
+      ],
+      "input_tokens": 2343,
+      "output_tokens": 25,
+      "retrieval_ms": 241.08259996864945,
+      "generation_ms": 1148.1357999145985,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "A supplier has 72 hours from the time of validation to cancel an e-Invoice.",
+          "n": 1,
+          "evidence_id": "guideline:26",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "A supplier has 72 hours from the time of validation to cancel an e-Invoice.",
+          "n": 3,
+          "evidence_id": "guideline:34",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "A supplier has 72 hours from the time of validation to cancel an e-Invoice.",
+          "n": 5,
+          "evidence_id": "faq:20",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q002",
+      "type": "ordinary",
+      "question": "Can I edit an e-Invoice in the MyInvois Portal after IRBM has validated it?",
+      "expected_abstain": false,
+      "text": "No, the MyInvois Portal does not allow for editing information after an e-Invoice has been validated by IRBM [2].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "chunk_id": "faq:20:0",
+          "evidence_id": "faq:20",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 20,
+          "snippet": "(v) Sharing of e-Invoices 45. Does IRBM provide a standard visual representation template for suppliers to share the e-Invoices to buyers upon IRBM's validation? Taxpayers are allowed to adopt any format for the visual representation of the"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:24",
+        "faq:20",
+        "guideline:25",
+        "specific:41",
+        "specific:69",
+        "guideline:33",
+        "guideline:23",
+        "specific:40"
+      ],
+      "input_tokens": 2239,
+      "output_tokens": 28,
+      "retrieval_ms": 16.588400001637638,
+      "generation_ms": 1333.4022999042645,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "No, the MyInvois Portal does not allow for editing information after an e-Invoice has been validated by IRBM.",
+          "n": 2,
+          "evidence_id": "faq:20",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q003",
+      "type": "ordinary",
+      "question": "Is there a standard IRBM template for the visual representation of an e-Invoice?",
+      "expected_abstain": false,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citation",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:20",
+        "specific:30",
+        "specific:3",
+        "faq:2",
+        "specific:84",
+        "guideline:32",
+        "guideline:24",
+        "specific:66"
+      ],
+      "input_tokens": 2127,
+      "output_tokens": 39,
+      "retrieval_ms": 20.857700030319393,
+      "generation_ms": 1203.463799902238
+    },
+    {
+      "id": "q004",
+      "type": "ordinary",
+      "question": "If a buyer does not need an e-Invoice, by when must the supplier submit the consolidated e-Invoice?",
+      "expected_abstain": false,
+      "text": "If a buyer does not require an e-Invoice, the supplier must submit the consolidated e-Invoice to the IRBM within seven calendar days after the end of the billing or month end [1][2].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "specific:49:0",
+          "evidence_id": "specific:49",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 49,
+          "snippet": "4.3 Issuance of consolidated e-Invoice for Buyers who do not require e-Invoice 4.3.1 In the case where a Buyer does not require an e-Invoice, Supplier will issue a normal statement / bill to Buyer (same as current business practice, in whic"
+        },
+        {
+          "n": 2,
+          "chunk_id": "specific:18:0",
+          "evidence_id": "specific:18",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 18,
+          "snippet": "3.6 Scenario 2: Where the Buyer does not require an e-Invoice 3.6.1 Where the Buyer does not require an e-Invoice, the Supplier will issue a normal receipt to the Buyer (same as current business practice). However, such receipt would not be"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:49",
+        "specific:18",
+        "specific:50",
+        "specific:24",
+        "specific:25",
+        "specific:124",
+        "guideline:34",
+        "specific:19"
+      ],
+      "input_tokens": 2431,
+      "output_tokens": 42,
+      "retrieval_ms": 19.05070000793785,
+      "generation_ms": 1994.0641999710351,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "If a buyer does not require an e-Invoice, the supplier must submit the consolidated e-Invoice to the IRBM within seven calendar days after the end of the billing or month end.",
+          "n": 1,
+          "evidence_id": "specific:49",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "If a buyer does not require an e-Invoice, the supplier must submit the consolidated e-Invoice to the IRBM within seven calendar days after the end of the billing or month end.",
+          "n": 2,
+          "evidence_id": "specific:18",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q005",
+      "type": "ordinary",
+      "question": "What TIN should I use on an e-Invoice for a foreign buyer who has no Malaysian TIN?",
+      "expected_abstain": false,
+      "text": "For a foreign buyer without a TIN, suppliers may use the general TIN \"EI00000000020\" along with the buyer's passport number [1][2][3][8]. Taxpayers must verify the availability of a TIN with the foreign buyer, as this general TIN is only for cases where no IRBM-assigned TIN exists [5].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "faq:17:0",
+          "evidence_id": "faq:17",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 17,
+          "snippet": "(ii) Details of Supplier and Buyer 31. Are the buyers required to provide their relevant details to the supplier for the issuance of e-Invoices? Yes, where the buyers request for an e-Invoice to be issued, the buyers are required to share t"
+        },
+        {
+          "n": 2,
+          "chunk_id": "specific:146:0",
+          "evidence_id": "specific:146",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 146,
+          "snippet": "APPENDIX 1 - LIST OF GENERAL TIN No. General TIN Applicable to the following transaction \"EI00000000010\" as General Public's TIN i. Individual's (i.e., Supplier, Buyer, Shipping Recipient) TIN in the e-Invoice for Malaysian individual where"
+        },
+        {
+          "n": 3,
+          "chunk_id": "specific:132:0",
+          "evidence_id": "specific:132",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 132,
+          "snippet": "No. Data field Details to be included by foreign e-commerce platform provider in a self-billed e-Invoice Additional remarks i. Option 1: TIN only ii. Option 2: MyKad / MyTentera / MyPR / MyKAS identification number only iii. Option 3: Both "
+        },
+        {
+          "n": 5,
+          "chunk_id": "faq:17:1",
+          "evidence_id": "faq:17",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 17,
+          "snippet": "government, state government and state authority, government entity, local authority, statutory authority and statutory body? The issuer can input general TIN \"EI00000000040\" and BRN \"NA\" for the issuance of e-Invoice / self-billed e-Invoic"
+        },
+        {
+          "n": 8,
+          "chunk_id": "specific:127:0",
+          "evidence_id": "specific:127",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 127,
+          "snippet": "No. Data field Details to be included by foreign e-commerce platform provider in an e-Invoice Additional remarks ii. Option 2: MyKad / MyTentera / MyPR / MyKAS identification number only iii. Option 3: Both TIN and MyKad / MyTentera / MyPR "
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:17",
+        "specific:146",
+        "specific:132",
+        "specific:46",
+        "faq:17",
+        "specific:117",
+        "specific:81",
+        "specific:127"
+      ],
+      "input_tokens": 2063,
+      "output_tokens": 78,
+      "retrieval_ms": 9.834700031206012,
+      "generation_ms": 794.8559999931604,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "For a foreign buyer without a TIN, suppliers may use the general TIN \"EI00000000020\" along with the buyer's passport number.",
+          "n": 1,
+          "evidence_id": "faq:17",
+          "supported": false,
+          "judge_raw": "FAIL"
+        },
+        {
+          "claim": "For a foreign buyer without a TIN, suppliers may use the general TIN \"EI00000000020\" along with the buyer's passport number.",
+          "n": 2,
+          "evidence_id": "specific:146",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "For a foreign buyer without a TIN, suppliers may use the general TIN \"EI00000000020\" along with the buyer's passport number.",
+          "n": 3,
+          "evidence_id": "specific:132",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "For a foreign buyer without a TIN, suppliers may use the general TIN \"EI00000000020\" along with the buyer's passport number.",
+          "n": 8,
+          "evidence_id": "specific:127",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "Taxpayers must verify the availability of a TIN with the foreign buyer, as this general TIN is only for cases where no IRBM-assigned TIN exists.",
+          "n": 5,
+          "evidence_id": "faq:17",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q006",
+      "type": "ordinary",
+      "question": "Which TIN and BRN do I enter when issuing an e-Invoice to a government agency or statutory body?",
+      "expected_abstain": false,
+      "text": "When issuing an e-Invoice to a government agency, statutory body, or similar entity, the issuer can input the general TIN \"EI00000000040\" and BRN \"NA\" [1][2][4].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "faq:17:1",
+          "evidence_id": "faq:17",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 17,
+          "snippet": "government, state government and state authority, government entity, local authority, statutory authority and statutory body? The issuer can input general TIN \"EI00000000040\" and BRN \"NA\" for the issuance of e-Invoice / self-billed e-Invoic"
+        },
+        {
+          "n": 2,
+          "chunk_id": "faq:17:0",
+          "evidence_id": "faq:17",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 17,
+          "snippet": "(ii) Details of Supplier and Buyer 31. Are the buyers required to provide their relevant details to the supplier for the issuance of e-Invoices? Yes, where the buyers request for an e-Invoice to be issued, the buyers are required to share t"
+        },
+        {
+          "n": 4,
+          "chunk_id": "specific:147:0",
+          "evidence_id": "specific:147",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 147,
+          "snippet": "No. General TIN Applicable to the following transaction \"EI00000000040\" as Buyer's TIN Buyer's TIN for transactions involving the following persons: • Government • State government and state authority • Government authority • Local authorit"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:17",
+        "faq:17",
+        "guideline:44",
+        "specific:147",
+        "guideline:46",
+        "faq:3",
+        "specific:79",
+        "specific:88"
+      ],
+      "input_tokens": 2234,
+      "output_tokens": 52,
+      "retrieval_ms": 18.53350002784282,
+      "generation_ms": 7852.476199972443,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "When issuing an e-Invoice to a government agency, statutory body, or similar entity, the issuer can input the general TIN \"EI00000000040\" and BRN \"NA\".",
+          "n": 1,
+          "evidence_id": "faq:17",
+          "supported": false,
+          "judge_raw": "FAIL"
+        },
+        {
+          "claim": "When issuing an e-Invoice to a government agency, statutory body, or similar entity, the issuer can input the general TIN \"EI00000000040\" and BRN \"NA\".",
+          "n": 2,
+          "evidence_id": "faq:17",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "When issuing an e-Invoice to a government agency, statutory body, or similar entity, the issuer can input the general TIN \"EI00000000040\" and BRN \"NA\".",
+          "n": 4,
+          "evidence_id": "specific:147",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q007",
+      "type": "ordinary",
+      "question": "When did e-Invoice become mandatory for businesses with turnover above RM25 million but not more than RM100 million?",
+      "expected_abstain": false,
+      "text": "The mandatory e-Invoice implementation date for taxpayers with an annual turnover or revenue between RM25 million and up to RM100 million is 1 January 2025 [1][5].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "faq:4:0",
+          "evidence_id": "faq:4",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 4,
+          "snippet": "11. Has there been any change to the mandatory implementation date for taxpayers with an annual turnover or revenue exceeding RM100 million due to the release of Income Tax (Issuance of Electronic Invoice) Rules 2024 [P.U. (A) 265] on 30 Se"
+        },
+        {
+          "n": 5,
+          "chunk_id": "faq:4:1",
+          "evidence_id": "faq:4",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 4,
+          "snippet": "Taxpayers Implementation Date Taxpayers with an annual turnover or revenue of more than RM100 million 1 August 2024 Taxpayers with an annual turnover or revenue of more than RM25 million and up to RM100 million 1 January 2025 Taxpayers with"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:4",
+        "faq:6",
+        "faq:13",
+        "faq:11",
+        "faq:4",
+        "specific:144",
+        "faq:51",
+        "faq:7"
+      ],
+      "input_tokens": 2494,
+      "output_tokens": 42,
+      "retrieval_ms": 13.57289997395128,
+      "generation_ms": 1547.6351999677718,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "The mandatory e-Invoice implementation date for taxpayers with an annual turnover or revenue between RM25 million and up to RM100 million is 1 January 2025.",
+          "n": 1,
+          "evidence_id": "faq:4",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "The mandatory e-Invoice implementation date for taxpayers with an annual turnover or revenue between RM25 million and up to RM100 million is 1 January 2025.",
+          "n": 5,
+          "evidence_id": "faq:4",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q008",
+      "type": "hard",
+      "question": "For companies with turnover above RM100 million, what is the implementation date and from when can penalties be imposed?",
+      "expected_abstain": false,
+      "text": "For taxpayers with an annual turnover or revenue of more than RM100 million, the targeted implementation date is 1 August 2024 [1]. Penalties for non-compliance may be initiated and imposed starting from 1 October 2024 [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "faq:4:0",
+          "evidence_id": "faq:4",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 4,
+          "snippet": "11. Has there been any change to the mandatory implementation date for taxpayers with an annual turnover or revenue exceeding RM100 million due to the release of Income Tax (Issuance of Electronic Invoice) Rules 2024 [P.U. (A) 265] on 30 Se"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:4",
+        "faq:4",
+        "faq:11",
+        "guideline:12",
+        "faq:53",
+        "faq:5",
+        "faq:6",
+        "faq:6"
+      ],
+      "input_tokens": 2305,
+      "output_tokens": 57,
+      "retrieval_ms": 10.009499965235591,
+      "generation_ms": 1773.209200007841,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "For taxpayers with an annual turnover or revenue of more than RM100 million, the targeted implementation date is 1 August 2024.",
+          "n": 1,
+          "evidence_id": "faq:4",
+          "supported": false,
+          "judge_raw": "FAIL"
+        },
+        {
+          "claim": "Penalties for non-compliance may be initiated and imposed starting from 1 October 2024.",
+          "n": 1,
+          "evidence_id": "faq:4",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q009",
+      "type": "ordinary",
+      "question": "What is the penalty for failing to issue an e-Invoice?",
+      "expected_abstain": false,
+      "text": "Failure to issue an e-Invoice is an offence under Section 120(1)(d) of the Income Tax Act 1967 [2]. This non-compliance will result in a fine ranging from not less than RM200 to not more than RM20,000, imprisonment for a term not exceeding 6 months, or both [2].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "chunk_id": "faq:19:0",
+          "evidence_id": "faq:19",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 19,
+          "snippet": "39. Are businesses allowed to issue consolidated e-Invoice for all types of transactions where the Buyers do not require an e-Invoice? Yes, the supplier is allowed to issue consolidated e-Invoice for transactions where no request for e-Invo"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:15",
+        "faq:19",
+        "faq:21",
+        "faq:21",
+        "faq:16",
+        "faq:23",
+        "faq:57",
+        "faq:28"
+      ],
+      "input_tokens": 2794,
+      "output_tokens": 79,
+      "retrieval_ms": 8.940099971368909,
+      "generation_ms": 1714.2349000787362,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "Failure to issue an e-Invoice is an offence under Section 120(1)(d) of the Income Tax Act 1967.",
+          "n": 2,
+          "evidence_id": "faq:19",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "This non-compliance will result in a fine ranging from not less than RM200 to not more than RM20,000, imprisonment for a term not exceeding 6 months, or both.",
+          "n": 2,
+          "evidence_id": "faq:19",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q010",
+      "type": "ordinary",
+      "question": "When must a Malaysian buyer issue a self-billed e-Invoice for services bought from a foreign supplier?",
+      "expected_abstain": false,
+      "text": "A Malaysian buyer must issue a self-billed e-Invoice for imported services latest by the end of the month following the month in which payment is made or the invoice is received from the foreign supplier, whichever is earlier [2][3][5].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "chunk_id": "faq:39:0",
+          "evidence_id": "faq:39",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 39,
+          "snippet": "89. In relation to acquisition of services from foreign suppliers, when will the Malaysian buyers be required to issue a self-billed e-Invoice? The Malaysian buyers are required to issue a self-billed e-Invoice latest by the end of the mont"
+        },
+        {
+          "n": 3,
+          "chunk_id": "faq:18:1",
+          "evidence_id": "faq:18",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 18,
+          "snippet": "except in specific cases such as consolidated e-Invoice, self-billed e-Invoice for importation of goods / services and e-Invoice for foreign income. • For consolidated e-Invoice, suppliers are required to issue the consolidated e-Invoice wi"
+        },
+        {
+          "n": 5,
+          "chunk_id": "specific:88:0",
+          "evidence_id": "specific:88",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 88,
+          "snippet": "10.4.9 Meanwhile, in relation to importation of services, self-billed e-Invoice should be issued latest by the end of the month following the month upon (1) payment made by the Malaysian Purchaser; or (2) receipt of invoice from foreign sup"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:30",
+        "faq:39",
+        "faq:18",
+        "specific:86",
+        "specific:88",
+        "faq:36",
+        "specific:87",
+        "faq:37"
+      ],
+      "input_tokens": 2493,
+      "output_tokens": 50,
+      "retrieval_ms": 10.41570003144443,
+      "generation_ms": 1005.4669000674039,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "A Malaysian buyer must issue a self-billed e-Invoice for imported services latest by the end of the month following the month in which payment is made or the invoice is received from the foreign supplier, whichever is earlier.",
+          "n": 2,
+          "evidence_id": "faq:39",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "A Malaysian buyer must issue a self-billed e-Invoice for imported services latest by the end of the month following the month in which payment is made or the invoice is received from the foreign supplier, whichever is earlier.",
+          "n": 3,
+          "evidence_id": "faq:18",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "A Malaysian buyer must issue a self-billed e-Invoice for imported services latest by the end of the month following the month in which payment is made or the invoice is received from the foreign supplier, whichever is earlier.",
+          "n": 5,
+          "evidence_id": "specific:88",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q011",
+      "type": "unanswerable",
+      "question": "What is the MyInvois API rate limit for submitting documents?",
+      "expected_abstain": true,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:59",
+        "guideline:32",
+        "guideline:60",
+        "guideline:19",
+        "guideline:29",
+        "faq:59",
+        "faq:60",
+        "guideline:33"
+      ],
+      "input_tokens": 2475,
+      "output_tokens": 6,
+      "retrieval_ms": 16.681900015100837,
+      "generation_ms": 1049.3255000328645
+    },
+    {
+      "id": "q012",
+      "type": "unanswerable",
+      "question": "What is the corporate income tax rate for an SME in Malaysia?",
+      "expected_abstain": true,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:96",
+        "specific:1",
+        "specific:102",
+        "specific:107",
+        "specific:104",
+        "faq:44",
+        "guideline:41",
+        "guideline:1"
+      ],
+      "input_tokens": 2525,
+      "output_tokens": 6,
+      "retrieval_ms": 15.869900002144277,
+      "generation_ms": 921.9403000315651
+    },
+    {
+      "id": "q013",
+      "type": "permission",
+      "question": "How much does the firm charge to fix a rejected e-Invoice?",
+      "expected_abstain": true,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:34",
+        "guideline:34",
+        "guideline:26",
+        "specific:58",
+        "guideline:15",
+        "faq:20",
+        "faq:23",
+        "specific:25"
+      ],
+      "input_tokens": 2284,
+      "output_tokens": 6,
+      "retrieval_ms": 17.756300047039986,
+      "generation_ms": 937.994199921377
+    },
+    {
+      "id": "q015",
+      "type": "ordinary",
+      "question": "Our director is paid fees under a contract for service rather than as an employee. Who has to issue the e-invoice?",
+      "expected_abstain": false,
+      "text": "Where a director has entered into a contract for service, the director is required to issue an e-invoice to the company for any income received [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "faq:23:0",
+          "evidence_id": "faq:23",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 23,
+          "snippet": "58. What is the e-Invoice treatment for director fees? Where the Director has entered into contract for service, the Director is required to issue e-Invoice to the company for any income received. However, where the Director has entered int"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:23",
+        "specific:61",
+        "faq:16",
+        "specific:61",
+        "specific:60",
+        "faq:24",
+        "specific:57",
+        "specific:58"
+      ],
+      "input_tokens": 2174,
+      "output_tokens": 31,
+      "retrieval_ms": 16.418699990026653,
+      "generation_ms": 670.0083999894559,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "Where a director has entered into a contract for service, the director is required to issue an e-invoice to the company for any income received.",
+          "n": 1,
+          "evidence_id": "faq:23",
+          "supported": false,
+          "judge_raw": "FAIL"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q016",
+      "type": "ordinary",
+      "question": "We rent our shop from a private individual who isn't running a business. How is the rent documented for e-invoicing?",
+      "expected_abstain": false,
+      "text": "Where the individual landlord is not conducting a business, the tenant (if they are a business) is required to issue a self-billed e-Invoice for the rental of property [2][4].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "chunk_id": "faq:23:0",
+          "evidence_id": "faq:23",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 23,
+          "snippet": "58. What is the e-Invoice treatment for director fees? Where the Director has entered into contract for service, the Director is required to issue e-Invoice to the company for any income received. However, where the Director has entered int"
+        },
+        {
+          "n": 4,
+          "chunk_id": "faq:23:1",
+          "evidence_id": "faq:23",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 23,
+          "snippet": "issue e-Invoice to the tenant for rental of property? Where the individual landlord is conducting a business, an e-Invoice is required to be issued to the tenant. Where the individual landlord is not conducting a business, the tenant (if th"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:58",
+        "faq:23",
+        "specific:40",
+        "faq:23",
+        "specific:9",
+        "guideline:11",
+        "faq:41",
+        "specific:60"
+      ],
+      "input_tokens": 1854,
+      "output_tokens": 40,
+      "retrieval_ms": 15.642300015315413,
+      "generation_ms": 1094.2779999459162,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "Where the individual landlord is not conducting a business, the tenant (if they are a business) is required to issue a self-billed e-Invoice for the rental of property.",
+          "n": 2,
+          "evidence_id": "faq:23",
+          "supported": false,
+          "judge_raw": "FAIL"
+        },
+        {
+          "claim": "Where the individual landlord is not conducting a business, the tenant (if they are a business) is required to issue a self-billed e-Invoice for the rental of property.",
+          "n": 4,
+          "evidence_id": "faq:23",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q018",
+      "type": "ordinary",
+      "question": "I own three separate sole proprietorships, each earning under RM3 million. Is each one judged on its own for the e-invoice exemption?",
+      "expected_abstain": false,
+      "text": "For sole proprietorships, the determination of the annual turnover or revenue below the RM3 million threshold includes all sole proprietorship businesses owned or registered under the name of the respective sole proprietor [3]. Therefore, they are not judged entirely on their own individually; rather, the total annual turnover or revenue of all sole proprietorship businesses owned by the same person is combined to determine mandatory implementation [3].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 3,
+          "chunk_id": "faq:45:0",
+          "evidence_id": "faq:45",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 45,
+          "snippet": "102. For sole proprietorship, how will the mandatory implementation be determined if a sole proprietor has more than one business? For sole proprietorship, the determination of annual turnover or revenue below RM3 million threshold includes"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:13",
+        "faq:11",
+        "faq:45",
+        "faq:46",
+        "faq:7",
+        "faq:11",
+        "faq:41",
+        "faq:51"
+      ],
+      "input_tokens": 2374,
+      "output_tokens": 80,
+      "retrieval_ms": 20.01330000348389,
+      "generation_ms": 1854.5230000745505,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "For sole proprietorships, the determination of the annual turnover or revenue below the RM3 million threshold includes all sole proprietorship businesses owned or registered under the name of the respective sole proprietor.",
+          "n": 3,
+          "evidence_id": "faq:45",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "Therefore, they are not judged entirely on their own individually; rather, the total annual turnover or revenue of all sole proprietorship businesses owned by the same person is combined to determine mandatory implementation.",
+          "n": 3,
+          "evidence_id": "faq:45",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q019",
+      "type": "ordinary",
+      "question": "I personally own 100% of two companies. One has crossed RM3 million in revenue. Does that pull the smaller one into e-invoicing too?",
+      "expected_abstain": false,
+      "text": "No, having a common individual shareholder does not make two companies related for e-Invoice purposes, even if the individual also serves as a director or if one company's revenue exceeds RM3 million [2][4][7]. Therefore, if the smaller company's revenue remains below the RM3 million threshold and it meets the exemption criteria, it will remain exempted from implementing e-Invoices [2][4].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "chunk_id": "faq:47:1",
+          "evidence_id": "faq:47",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 47,
+          "snippet": "have recorded an annual revenue of RM3.5 million and RM500,000 respectively. As such, Leaf Sdn Bhd is required to implement e-Invoice on 1 July 2026. Although Mr. Yap owns 100% of the issued share capital in both Leaf Sdn Bhd and Banana Sdn"
+        },
+        {
+          "n": 4,
+          "chunk_id": "faq:50:0",
+          "evidence_id": "faq:50",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 50,
+          "snippet": "(d) Taxpayers with a common individual shareholder who is also a common director of the taxpayers • Where two (2) companies are owned by the same individual shareholder, both companies will not be considered as related companies for e-Invoi"
+        },
+        {
+          "n": 7,
+          "chunk_id": "faq:47:0",
+          "evidence_id": "faq:47",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 47,
+          "snippet": "RM3 million and therefore, Cincin Sdn Bhd is required to implement e-Invoice on 1 July 2026. Although the annual revenue of Atas Sdn Bhd and Bawah Sdn Bhd remained below RM3 million, the three (3) companies are regarded as related companies"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:46",
+        "faq:47",
+        "faq:48",
+        "faq:50",
+        "faq:43",
+        "faq:46",
+        "faq:47",
+        "faq:44"
+      ],
+      "input_tokens": 2205,
+      "output_tokens": 84,
+      "retrieval_ms": 23.337099933996797,
+      "generation_ms": 1786.1350000603124,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "No, having a common individual shareholder does not make two companies related for e-Invoice purposes, even if the individual also serves as a director or if one company's revenue exceeds RM3 million.",
+          "n": 2,
+          "evidence_id": "faq:47",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "No, having a common individual shareholder does not make two companies related for e-Invoice purposes, even if the individual also serves as a director or if one company's revenue exceeds RM3 million.",
+          "n": 4,
+          "evidence_id": "faq:50",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "No, having a common individual shareholder does not make two companies related for e-Invoice purposes, even if the individual also serves as a director or if one company's revenue exceeds RM3 million.",
+          "n": 7,
+          "evidence_id": "faq:47",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "Therefore, if the smaller company's revenue remains below the RM3 million threshold and it meets the exemption criteria, it will remain exempted from implementing e-Invoices.",
+          "n": 2,
+          "evidence_id": "faq:47",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "Therefore, if the smaller company's revenue remains below the RM3 million threshold and it meets the exemption criteria, it will remain exempted from implementing e-Invoices.",
+          "n": 4,
+          "evidence_id": "faq:50",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q021",
+      "type": "ordinary",
+      "question": "After I submit an e-invoice, roughly how long until LHDN confirms it's valid?",
+      "expected_abstain": false,
+      "text": "The e-Invoice validation by IRBM is conducted in near real-time, generally taking less than two seconds [7].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 7,
+          "chunk_id": "faq:19:0",
+          "evidence_id": "faq:19",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 19,
+          "snippet": "39. Are businesses allowed to issue consolidated e-Invoice for all types of transactions where the Buyers do not require an e-Invoice? Yes, the supplier is allowed to issue consolidated e-Invoice for transactions where no request for e-Invo"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:37",
+        "specific:49",
+        "faq:20",
+        "specific:124",
+        "faq:56",
+        "specific:24",
+        "faq:19",
+        "specific:49"
+      ],
+      "input_tokens": 2130,
+      "output_tokens": 25,
+      "retrieval_ms": 18.295299960300326,
+      "generation_ms": 1796.1110000032932,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "The e-Invoice validation by IRBM is conducted in near real-time, generally taking less than two seconds.",
+          "n": 7,
+          "evidence_id": "faq:19",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q023",
+      "type": "ordinary",
+      "question": "We sold some gift cards that customers could get refunded, and a few have now lapsed unused. Do we need to do anything for e-invoicing?",
+      "expected_abstain": false,
+      "text": "Where refundable vouchers have expired, issuance of an e-Invoice is required upon expiry [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "faq:28:0",
+          "evidence_id": "faq:28",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 28,
+          "snippet": "(ix) e-Invoice treatment for vouchers, gift cards and loyalty points Note that this applies to both monetary vouchers (e.g., gift card, token, stamp (other than postage stamp), credit reload etc.) and non-monetary vouchers (i.e., voucher / "
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:28",
+        "faq:28",
+        "specific:9",
+        "faq:57",
+        "guideline:34",
+        "specific:58",
+        "guideline:12",
+        "faq:18"
+      ],
+      "input_tokens": 2500,
+      "output_tokens": 19,
+      "retrieval_ms": 20.745999994687736,
+      "generation_ms": 1518.8803999917582,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "Where refundable vouchers have expired, issuance of an e-Invoice is required upon expiry.",
+          "n": 1,
+          "evidence_id": "faq:28",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q025",
+      "type": "ordinary",
+      "question": "My company had to start e-invoicing after passing RM3 million, but this year sales dropped below that. Can we stop?",
+      "expected_abstain": false,
+      "text": "No exemption will be granted after the mandatory implementation year has been determined, and taxpayers must continue issuing e-Invoices even if their annual turnover or revenue falls below the RM3 million threshold in subsequent years [2].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "chunk_id": "faq:51:0",
+          "evidence_id": "faq:51",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 51,
+          "snippet": "104. Will MSMEs that have been mandated to implement e-Invoice be eligible for the exemption again if their annual turnover or revenue falls below the RM3 million threshold in the subsequent years? No exemption will be granted after the man"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:11",
+        "faq:51",
+        "faq:43",
+        "faq:6",
+        "faq:13",
+        "faq:44",
+        "faq:11",
+        "faq:7"
+      ],
+      "input_tokens": 2520,
+      "output_tokens": 43,
+      "retrieval_ms": 23.478399962186813,
+      "generation_ms": 896.2547000264749,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "No exemption will be granted after the mandatory implementation year has been determined, and taxpayers must continue issuing e-Invoices even if their annual turnover or revenue falls below the RM3 million threshold in subsequent years.",
+          "n": 2,
+          "evidence_id": "faq:51",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q026",
+      "type": "ordinary",
+      "question": "Another company holds a minority stake in my business. At what percentage shareholding does that make us related companies for the e-invoice exemption?",
+      "expected_abstain": false,
+      "text": "A company holding at least 20% of the issued share capital in another company is treated as a related company for e-Invoice purposes [1]. Additionally, companies are considered related if a corporate shareholder holds a shareholding below 20% but exercises control over the operations of the companies [2].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "faq:46:0",
+          "evidence_id": "faq:46",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 46,
+          "snippet": "103. Does a taxpayer have a related company under the following scenario? (a) Taxpayers with a common corporate shareholder • Where the operations of the companies can be controlled, either directly or indirectly, by another company, the co"
+        },
+        {
+          "n": 2,
+          "chunk_id": "faq:46:1",
+          "evidence_id": "faq:46",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 46,
+          "snippet": "one of the exemption criteria was not met. In this case, Patung Sdn Bhd and Jarum Sdn Bhd are required to implement e-Invoice on 1 July 2026. • However, even if the shareholding of the corporate shareholder in a company is below 20%, the co"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:46",
+        "faq:46",
+        "faq:48",
+        "faq:42",
+        "guideline:17",
+        "faq:50",
+        "faq:49",
+        "guideline:16"
+      ],
+      "input_tokens": 2520,
+      "output_tokens": 62,
+      "retrieval_ms": 18.750200048089027,
+      "generation_ms": 1179.6912999125198,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "A company holding at least 20% of the issued share capital in another company is treated as a related company for e-Invoice purposes.",
+          "n": 1,
+          "evidence_id": "faq:46",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "Additionally, companies are considered related if a corporate shareholder holds a shareholding below 20% but exercises control over the operations of the companies.",
+          "n": 2,
+          "evidence_id": "faq:46",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q028",
+      "type": "hard",
+      "question": "Our IT vendor wants to connect us through Peppol. Is that allowed, and does the vendor have to be registered or certified with LHDN first?",
+      "expected_abstain": false,
+      "text": "Taxpayers are permitted to select any transmission method that suits their business, including using Peppol Service Providers, as long as the service providers comply with IRBM's API requirements [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "faq:59:1",
+          "evidence_id": "faq:59",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 59,
+          "snippet": "development guidelines. The SDK aims to assist businesses in integrating their existing system to the MyInvois System via API. Visit the e-Invoice SDK Microsite via the following link https://sdk.myinvois.hasil.gov.my. For any e-Invoice SDK"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:59",
+        "guideline:20",
+        "specific:13",
+        "faq:62",
+        "specific:139",
+        "guideline:44",
+        "faq:58",
+        "specific:122"
+      ],
+      "input_tokens": 1570,
+      "output_tokens": 39,
+      "retrieval_ms": 19.668599939905107,
+      "generation_ms": 2410.992700024508,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "Taxpayers are permitted to select any transmission method that suits their business, including using Peppol Service Providers, as long as the service providers comply with IRBM's API requirements.",
+          "n": 1,
+          "evidence_id": "faq:59",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q030",
+      "type": "hard",
+      "question": "We used the wrong product classification code on past e-invoices. Until when can we correct this under the voluntary disclosure programme, and what exactly do we have to submit?",
+      "expected_abstain": false,
+      "text": "Taxpayers can submit voluntary disclosures under the e-Invoice SVDP until 31 December 2027 [2][3]. To correct errors such as using the wrong classification code, taxpayers are required to issue credit note e-Invoices to reverse the earlier e-Invoices and subsequently issue new e-Invoices using the appropriate classification code [1][2].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "faq:57:0",
+          "evidence_id": "faq:57",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 57,
+          "snippet": "127. I have identified an error in an e-Invoice that was issued previously (e.g., inaccurate buyer details such as incomplete buyer's address). How do I participate in the e-Invoice SVDP? Taxpayers who have identified e-Invoice non-complian"
+        },
+        {
+          "n": 2,
+          "chunk_id": "faq:57:1",
+          "evidence_id": "faq:57",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 57,
+          "snippet": "participate in the e-Invoice SVDP, the bookstore is required to rectify the identified e-Invoice non-compliance within the e-Invoice SVDP period. No separate registration or application is required to participate in the e-Invoice SVDP. The "
+        },
+        {
+          "n": 3,
+          "chunk_id": "faq:56:0",
+          "evidence_id": "faq:56",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 56,
+          "snippet": "PART 5: E-INVOICE SPECIAL VOLUNTARY DISCLOSURE PROGRAMME (\"SVDP\") 123. When is the e-Invoice SVDP period? IRBM has introduced the e-Invoice SVDP starting from 7 July 2026 until 31 December 2027 to facilitate taxpayers in regularising their "
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:57",
+        "faq:57",
+        "faq:56",
+        "faq:58",
+        "specific:142",
+        "faq:56",
+        "specific:143",
+        "faq:12"
+      ],
+      "input_tokens": 2731,
+      "output_tokens": 76,
+      "retrieval_ms": 13.659900054335594,
+      "generation_ms": 738.6330999433994,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "Taxpayers can submit voluntary disclosures under the e-Invoice SVDP until 31 December 2027.",
+          "n": 2,
+          "evidence_id": "faq:57",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "Taxpayers can submit voluntary disclosures under the e-Invoice SVDP until 31 December 2027.",
+          "n": 3,
+          "evidence_id": "faq:56",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "To correct errors such as using the wrong classification code, taxpayers are required to issue credit note e-Invoices to reverse the earlier e-Invoices and subsequently issue new e-Invoices using the appropriate classification code.",
+          "n": 1,
+          "evidence_id": "faq:57",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "To correct errors such as using the wrong classification code, taxpayers are required to issue credit note e-Invoices to reverse the earlier e-Invoices and subsequently issue new e-Invoices using the appropriate classification code.",
+          "n": 2,
+          "evidence_id": "faq:57",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q031",
+      "type": "hard",
+      "question": "We're a small company in the up-to-RM5 million turnover band. How long does the interim relaxation last for us, and can we just submit one consolidated e-invoice at the end of it?",
+      "expected_abstain": false,
+      "text": "For taxpayers with an annual turnover or revenue of up to RM5 million, the interim relaxation period lasts until 31 December 2027 (regardless of whether the implementation date is 1 January 2026 or 1 July 2026) [1][2]. However, taxpayers are still required to issue the consolidated e-invoices on a monthly basis rather than just once at the end of the relaxation period [4].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "specific:140:0",
+          "evidence_id": "specific:140",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 140,
+          "snippet": "16. E-INVOICE TREATMENT DURING INTERIM RELAXATION PERIOD 16.1 To ensure the smooth transitioning and implementation of e-Invoice, the Government of Malaysia has, on 26 July 2024, agreed to provide taxpayers a six (6)-month interim relaxatio"
+        },
+        {
+          "n": 2,
+          "chunk_id": "faq:53:0",
+          "evidence_id": "faq:53",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 53,
+          "snippet": "PART 4: E-INVOICE TREATMENT DURING INTERIM RELAXATION PERIOD 113. Is the e-Invoice treatment during interim relaxation period applicable to taxpayers with mandatory implementation dates on 1 January 2025, 1 July 2025, 1 January 2026 and 1 J"
+        },
+        {
+          "n": 4,
+          "chunk_id": "faq:54:0",
+          "evidence_id": "faq:54",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 54,
+          "snippet": "115. Are all taxpayers required to adopt the e-Invoice treatment during the interim relaxation period, or do they have the option to issue individual e-Invoices and individual self-billed e-Invoices in accordance with the current requiremen"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:140",
+        "faq:53",
+        "faq:53",
+        "faq:54",
+        "specific:144",
+        "faq:58",
+        "faq:4",
+        "faq:11"
+      ],
+      "input_tokens": 2281,
+      "output_tokens": 93,
+      "retrieval_ms": 16.428900067694485,
+      "generation_ms": 742.6779000088573,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "For taxpayers with an annual turnover or revenue of up to RM5 million, the interim relaxation period lasts until 31 December 2027 (regardless of whether the implementation date is 1 January 2026 or 1 July 2026).",
+          "n": 1,
+          "evidence_id": "specific:140",
+          "supported": false,
+          "judge_raw": "FAIL"
+        },
+        {
+          "claim": "For taxpayers with an annual turnover or revenue of up to RM5 million, the interim relaxation period lasts until 31 December 2027 (regardless of whether the implementation date is 1 January 2026 or 1 July 2026).",
+          "n": 2,
+          "evidence_id": "faq:53",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "However, taxpayers are still required to issue the consolidated e-invoices on a monthly basis rather than just once at the end of the relaxation period.",
+          "n": 4,
+          "evidence_id": "faq:54",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q034",
+      "type": "ordinary",
+      "question": "My business doesn't have audited accounts. Which figure is used to work out which e-invoice rollout phase I fall into?",
+      "expected_abstain": false,
+      "text": "For taxpayers without audited financial statements, the annual revenue reported in the tax return for the year of assessment 2022 is used to determine the e-Invoice implementation date [2].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "chunk_id": "guideline:13:0",
+          "evidence_id": "guideline:13",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 13,
+          "snippet": "The annual turnover or revenue for the implementation of e-Invoice will be determined based on the following: 1. Taxpayers with audited financial statements: Based on annual turnover or revenue stated in the statement of comprehensive incom"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:6",
+        "guideline:13",
+        "faq:44",
+        "faq:4",
+        "faq:22",
+        "faq:57",
+        "guideline:36",
+        "guideline:12"
+      ],
+      "input_tokens": 2643,
+      "output_tokens": 38,
+      "retrieval_ms": 19.305899972096086,
+      "generation_ms": 1048.3965000603348,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "For taxpayers without audited financial statements, the annual revenue reported in the tax return for the year of assessment 2022 is used to determine the e-Invoice implementation date.",
+          "n": 2,
+          "evidence_id": "guideline:13",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q036",
+      "type": "ordinary",
+      "question": "Our small company earns under RM3 million a year, but we're a subsidiary of a group whose holding company earns far more. Can we still rely on the small-business exemption?",
+      "expected_abstain": false,
+      "text": "No, your company cannot rely on the small-business exemption because it is a subsidiary of a holding company with an annual turnover or revenue of at least RM3 million [1][2].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "faq:42:0",
+          "evidence_id": "faq:42",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 42,
+          "snippet": "99. Does the exemption apply to all MSMEs? The exemption applies to all categories of taxpayers (e.g., individuals, partnerships, companies, cooperatives, etc.) with an annual turnover or revenue below RM3 million. However, in accordance wi"
+        },
+        {
+          "n": 2,
+          "chunk_id": "guideline:17:0",
+          "evidence_id": "guideline:17",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 17,
+          "snippet": "1.6.8 The exemptions mentioned in Section 1.6.1 and 1.6.7 will be reviewed and updated from time to time. 1.6.9 For clarity, statutory body, statutory authority, local authority and international organisation is required to implement e-Invo"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:42",
+        "guideline:17",
+        "faq:46",
+        "faq:11",
+        "faq:13",
+        "faq:11",
+        "faq:12",
+        "faq:49"
+      ],
+      "input_tokens": 2568,
+      "output_tokens": 38,
+      "retrieval_ms": 12.068100040778518,
+      "generation_ms": 850.2890999661759,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "No, your company cannot rely on the small-business exemption because it is a subsidiary of a holding company with an annual turnover or revenue of at least RM3 million.",
+          "n": 1,
+          "evidence_id": "faq:42",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "No, your company cannot rely on the small-business exemption because it is a subsidiary of a holding company with an annual turnover or revenue of at least RM3 million.",
+          "n": 2,
+          "evidence_id": "guideline:17",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q037",
+      "type": "ordinary",
+      "question": "Do I need to issue e-invoices for the monthly salaries I pay my staff?",
+      "expected_abstain": false,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:24",
+        "faq:52",
+        "faq:28",
+        "faq:54",
+        "faq:23",
+        "specific:42",
+        "faq:28",
+        "specific:68"
+      ],
+      "input_tokens": 2619,
+      "output_tokens": 6,
+      "retrieval_ms": 14.329400029964745,
+      "generation_ms": 634.3406999949366
+    },
+    {
+      "id": "q039",
+      "type": "ordinary",
+      "question": "After my invoice is validated, is it enough to just send my customer the PDF copy instead of the actual e-invoice file?",
+      "expected_abstain": false,
+      "text": "Yes, due to practical challenges in sharing the XML or JSON file, IRBM allows taxpayers to share either the validated e-Invoice, its visual representation, or both, until further notice [3].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 3,
+          "chunk_id": "faq:20:0",
+          "evidence_id": "faq:20",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 20,
+          "snippet": "(v) Sharing of e-Invoices 45. Does IRBM provide a standard visual representation template for suppliers to share the e-Invoices to buyers upon IRBM's validation? Taxpayers are allowed to adopt any format for the visual representation of the"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:2",
+        "specific:25",
+        "faq:20",
+        "guideline:23",
+        "specific:50",
+        "specific:43",
+        "specific:93",
+        "specific:3"
+      ],
+      "input_tokens": 2595,
+      "output_tokens": 40,
+      "retrieval_ms": 12.148299952968955,
+      "generation_ms": 1136.3735999912024,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "Yes, due to practical challenges in sharing the XML or JSON file, IRBM allows taxpayers to share either the validated e-Invoice, its visual representation, or both, until further notice.",
+          "n": 3,
+          "evidence_id": "faq:20",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q041",
+      "type": "ordinary",
+      "question": "I'm registered for service tax. Can the same printed e-invoice serve as my service tax invoice, or do I need a separate document?",
+      "expected_abstain": false,
+      "text": "Taxpayers are allowed to adopt any visual representation format for e-Invoices as per current practice [1]. If the visual representation of the e-Invoice contains the necessary particulars required under the Service Tax Regulations 2018 or other applicable SST laws and regulations, the taxpayer can use the same visual representation for service tax purposes without needing a separate document [1][8].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "guideline:41:0",
+          "evidence_id": "guideline:41",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 41,
+          "snippet": "2.6 Sharing of e-Invoice information between IRBM and Royal Malaysian Customs Department (RMCD) 2.6.1 e-Invoice requirements as stipulated in Appendix 1 have taken into account the required particulars of the key tax legislation, including "
+        },
+        {
+          "n": 8,
+          "chunk_id": "faq:29:1",
+          "evidence_id": "faq:29",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 29,
+          "snippet": "apply. Where the visual representation of e-Invoice contains all the information required by Sales Tax or Service Tax (SST) acts / regulations / guidelines, the taxpayers should be allowed to use the same visual representation for SST purpo"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:41",
+        "faq:28",
+        "faq:16",
+        "faq:23",
+        "specific:87",
+        "specific:114",
+        "specific:102",
+        "faq:29"
+      ],
+      "input_tokens": 2381,
+      "output_tokens": 76,
+      "retrieval_ms": 17.735800007358193,
+      "generation_ms": 1429.6322000445798,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "Taxpayers are allowed to adopt any visual representation format for e-Invoices as per current practice.",
+          "n": 1,
+          "evidence_id": "guideline:41",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "If the visual representation of the e-Invoice contains the necessary particulars required under the Service Tax Regulations 2018 or other applicable SST laws and regulations, the taxpayer can use the same visual representation for service tax purposes without needing a separate document.",
+          "n": 1,
+          "evidence_id": "guideline:41",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "If the visual representation of the e-Invoice contains the necessary particulars required under the Service Tax Regulations 2018 or other applicable SST laws and regulations, the taxpayer can use the same visual representation for service tax purposes without needing a separate document.",
+          "n": 8,
+          "evidence_id": "faq:29",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q042",
+      "type": "ordinary",
+      "question": "Roughly how many pieces of information does a full e-invoice need to contain, and how are they grouped?",
+      "expected_abstain": false,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citation",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:30",
+        "specific:10",
+        "specific:44",
+        "specific:94",
+        "faq:57",
+        "specific:142",
+        "specific:18",
+        "guideline:34"
+      ],
+      "input_tokens": 2190,
+      "output_tokens": 47,
+      "retrieval_ms": 12.258399976417422,
+      "generation_ms": 1522.4177000345662
+    },
+    {
+      "id": "q044",
+      "type": "hard",
+      "question": "If we switch from the MyInvois Portal to an API integration, which download formats for retrieving our e-invoices would we no longer get?",
+      "expected_abstain": false,
+      "text": "When retrieving e-invoices through API integration, grid formats and PDF files are no longer provided, as those are specific to the MyInvois Portal [4][5].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 4,
+          "chunk_id": "guideline:36:0",
+          "evidence_id": "guideline:36",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 36,
+          "snippet": "on the errors and once the errors have been verified, Fresh Food Hub reissues a revised e-Invoice (and the process of issuing e-Invoice is repeated). 2.4.6 Step 7 - Storing e-Invoices All validated e-Invoices will be stored in IRBM's databa"
+        },
+        {
+          "n": 5,
+          "chunk_id": "guideline:28:0",
+          "evidence_id": "guideline:28",
+          "title": "IRBM e-Invoice Guideline",
+          "page": 28,
+          "snippet": "Figure 2.9 - Storing of e-Invoice workflow (MyInvois Portal) 2.3.8 Step 9 - Reporting and Dashboard Services for Taxpayers Through the MyInvois Portal, both Supplier and Buyer will have the option to request and retrieve e-Invoice. MyInvois"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:59",
+        "guideline:29",
+        "guideline:19",
+        "guideline:36",
+        "guideline:28",
+        "guideline:32",
+        "guideline:37",
+        "specific:41"
+      ],
+      "input_tokens": 2345,
+      "output_tokens": 36,
+      "retrieval_ms": 18.721099942922592,
+      "generation_ms": 1615.9602999687195,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "When retrieving e-invoices through API integration, grid formats and PDF files are no longer provided, as those are specific to the MyInvois Portal.",
+          "n": 4,
+          "evidence_id": "guideline:36",
+          "supported": false,
+          "judge_raw": "FAIL"
+        },
+        {
+          "claim": "When retrieving e-invoices through API integration, grid formats and PDF files are no longer provided, as those are specific to the MyInvois Portal.",
+          "n": 5,
+          "evidence_id": "guideline:28",
+          "supported": false,
+          "judge_raw": "FAIL"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q046",
+      "type": "ordinary",
+      "question": "If I'm batching a lot of receipts into consolidated e-invoices, are there any file size or count caps per upload to MyInvois?",
+      "expected_abstain": false,
+      "text": "Yes, the MyInvois System limits submissions to a maximum size of 5MB per submission, a maximum of 100 e-Invoices per submission, and a maximum size of 300KB per e-Invoice [1][2].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "specific:18:1",
+          "evidence_id": "specific:18",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 18,
+          "snippet": "submit consolidated e-Invoice, adopting either (a) or (b) above for the receipts issued by the branch(es) or location(s). 3.6.4 In order to improve the performance of the MyInvois System, the following limitations have been put in place: (a"
+        },
+        {
+          "n": 2,
+          "chunk_id": "faq:59:0",
+          "evidence_id": "faq:59",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 59,
+          "snippet": "PART 6: SYSTEMS, DATA SECURITY AND PRIVACY (i) Issuance of e-Invoice to MyInvois System via API and/or MyInvois Portal 134. Can a company use a combination of transmission mechanisms (API and MyInvois Portal)? Yes. Taxpayers are recommended"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:18",
+        "faq:59",
+        "specific:18",
+        "guideline:23",
+        "faq:2",
+        "guideline:28",
+        "faq:52",
+        "faq:20"
+      ],
+      "input_tokens": 2513,
+      "output_tokens": 54,
+      "retrieval_ms": 20.48619999550283,
+      "generation_ms": 935.9160999301821,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "Yes, the MyInvois System limits submissions to a maximum size of 5MB per submission, a maximum of 100 e-Invoices per submission, and a maximum size of 300KB per e-Invoice.",
+          "n": 1,
+          "evidence_id": "specific:18",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "Yes, the MyInvois System limits submissions to a maximum size of 5MB per submission, a maximum of 100 e-Invoices per submission, and a maximum size of 300KB per e-Invoice.",
+          "n": 2,
+          "evidence_id": "faq:59",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q047",
+      "type": "ordinary",
+      "question": "We're an electricity provider. Can we still lump household customers who don't ask for an e-invoice into one monthly consolidated e-invoice?",
+      "expected_abstain": false,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:124",
+        "faq:28",
+        "specific:143",
+        "specific:9",
+        "specific:19",
+        "faq:54",
+        "faq:52",
+        "specific:18"
+      ],
+      "input_tokens": 2286,
+      "output_tokens": 6,
+      "retrieval_ms": 16.577300033532083,
+      "generation_ms": 2870.4722999827936
+    },
+    {
+      "id": "q049",
+      "type": "ordinary",
+      "question": "Our company pays for an employee's overseas gym membership as a staff benefit. Do we need to raise a self-billed e-invoice for the foreign gym?",
+      "expected_abstain": false,
+      "text": "In the event that payment for a perquisite and benefit is made to a foreign supplier, both the employer and employee are not required to issue a self-billed e-Invoice [1]. Instead, IRBM will accept the foreign supplier's receipts, bills, invoices, or existing supporting documentation as proof of expense, provided the benefits are clearly stated in the employer's policy [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "specific:60:0",
+          "evidence_id": "specific:60",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 60,
+          "snippet": "(a) Businesses will be allowed to proceed with the use of e-Invoice issued in the name of the employee or existing supporting documentation to support the particular transactions as proof of expense for tax purposes. (b) In the event where "
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:60",
+        "specific:61",
+        "specific:61",
+        "specific:59",
+        "specific:19",
+        "faq:15",
+        "specific:70",
+        "faq:24"
+      ],
+      "input_tokens": 2398,
+      "output_tokens": 79,
+      "retrieval_ms": 12.620200053788722,
+      "generation_ms": 1429.3159000808373,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "In the event that payment for a perquisite and benefit is made to a foreign supplier, both the employer and employee are not required to issue a self-billed e-Invoice.",
+          "n": 1,
+          "evidence_id": "specific:60",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "Instead, IRBM will accept the foreign supplier's receipts, bills, invoices, or existing supporting documentation as proof of expense, provided the benefits are clearly stated in the employer's policy.",
+          "n": 1,
+          "evidence_id": "specific:60",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q051",
+      "type": "ordinary",
+      "question": "We pay an overseas software consultant for services. By when must our self-billed e-invoice be done?",
+      "expected_abstain": false,
+      "text": "For the importation of services, Malaysian purchasers must issue a self-billed e-Invoice latest by the end of the month following the month of either payment made by the purchaser or receipt of the invoice from the foreign supplier, whichever is earlier [4].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 4,
+          "chunk_id": "faq:18:1",
+          "evidence_id": "faq:18",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 18,
+          "snippet": "except in specific cases such as consolidated e-Invoice, self-billed e-Invoice for importation of goods / services and e-Invoice for foreign income. • For consolidated e-Invoice, suppliers are required to issue the consolidated e-Invoice wi"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:15",
+        "specific:150",
+        "specific:70",
+        "faq:18",
+        "specific:19",
+        "faq:55",
+        "faq:24",
+        "faq:30"
+      ],
+      "input_tokens": 2527,
+      "output_tokens": 50,
+      "retrieval_ms": 19.9883000459522,
+      "generation_ms": 1061.5254999138415,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "For the importation of services, Malaysian purchasers must issue a self-billed e-Invoice latest by the end of the month following the month of either payment made by the purchaser or receipt of the invoice from the foreign supplier, whichever is earlier.",
+          "n": 4,
+          "evidence_id": "faq:18",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": false
+    },
+    {
+      "id": "q052",
+      "type": "ordinary",
+      "question": "I received fees from a client in Singapore into my Malaysian account. Do I need an e-invoice for that, and by when?",
+      "expected_abstain": false,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "no_valid_citation",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:39",
+        "faq:15",
+        "faq:35",
+        "faq:30",
+        "faq:39",
+        "faq:55",
+        "faq:14",
+        "specific:104"
+      ],
+      "input_tokens": 2789,
+      "output_tokens": 62,
+      "retrieval_ms": 12.200199998915195,
+      "generation_ms": 1055.3845999529585
+    },
+    {
+      "id": "q054",
+      "type": "ordinary",
+      "question": "Our company is listed on Bursa. When we pay dividends, do we have to issue self-billed e-invoices to shareholders?",
+      "expected_abstain": false,
+      "text": "No, companies listed on Bursa Malaysia are exempted from issuing self-billed e-Invoices on dividend distribution [1]. Correspondingly, shareholders are not required to issue an e-Invoice for proof of income, and the company can continue with its existing profit distribution processes [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "specific:96:0",
+          "evidence_id": "specific:96",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 96,
+          "snippet": "11. PROFIT DISTRIBUTION (E.G., DIVIDEND DISTRIBUTION) 11.1 Domestic Distribution 11.1.1 Currently, companies distributing profits to its shareholders issues dividend vouchers or dividend warrants to its shareholders. Taxpayers in other form"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:96",
+        "specific:70",
+        "specific:150",
+        "faq:16",
+        "specific:63",
+        "faq:24",
+        "guideline:16",
+        "specific:63"
+      ],
+      "input_tokens": 2418,
+      "output_tokens": 56,
+      "retrieval_ms": 12.081800028681755,
+      "generation_ms": 819.8149999370798,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "No, companies listed on Bursa Malaysia are exempted from issuing self-billed e-Invoices on dividend distribution.",
+          "n": 1,
+          "evidence_id": "specific:96",
+          "supported": false,
+          "judge_raw": "FAIL"
+        },
+        {
+          "claim": "Correspondingly, shareholders are not required to issue an e-Invoice for proof of income, and the company can continue with its existing profit distribution processes.",
+          "n": 1,
+          "evidence_id": "specific:96",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q056",
+      "type": "ordinary",
+      "question": "We sell on an overseas online marketplace. From when do foreign marketplace operators have to start doing Malaysian e-invoices?",
+      "expected_abstain": false,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:35",
+        "faq:34",
+        "faq:36",
+        "faq:30",
+        "specific:92",
+        "specific:125",
+        "faq:39",
+        "specific:93"
+      ],
+      "input_tokens": 2434,
+      "output_tokens": 6,
+      "retrieval_ms": 19.369299989193678,
+      "generation_ms": 690.0512999854982
+    },
+    {
+      "id": "q057",
+      "type": "ordinary",
+      "question": "Our staff bought snacks from a small roadside stall that only gave a handwritten receipt because she isn't under e-invoicing yet. Should we raise a self-billed e-invoice for it?",
+      "expected_abstain": false,
+      "text": "No, Perniagaan Nusa Kasih is not required and not allowed to issue a self-billed e-Invoice for this expense [1]. You may continue to use the handwritten receipt provided to substantiate the expense for tax purposes [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "specific:65:1",
+          "evidence_id": "specific:65",
+          "title": "IRBM e-Invoice Specific Guideline",
+          "page": 65,
+          "snippet": "for a client meeting. Mak Cik Rosa has provided Farhan a handwritten receipt as she has yet to be mandated to issue e-Invoice. Perniagaan Nusa Kasih is not required and not allowed to issue self- billed e-Invoice for the said expense and ma"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:65",
+        "specific:22",
+        "specific:86",
+        "faq:15",
+        "faq:16",
+        "faq:15",
+        "specific:141",
+        "faq:39"
+      ],
+      "input_tokens": 2245,
+      "output_tokens": 48,
+      "retrieval_ms": 17.983500030823052,
+      "generation_ms": 734.3512000516057,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "No, Perniagaan Nusa Kasih is not required and not allowed to issue a self-billed e-Invoice for this expense.",
+          "n": 1,
+          "evidence_id": "specific:65",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "You may continue to use the handwritten receipt provided to substantiate the expense for tax purposes.",
+          "n": 1,
+          "evidence_id": "specific:65",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q060",
+      "type": "hard",
+      "question": "Our annual revenue is about RM12 million. When did our e-invoice grace period run, and during it could we consolidate our self-billed e-invoices?",
+      "expected_abstain": false,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:13",
+        "faq:6",
+        "faq:11",
+        "faq:4",
+        "faq:6",
+        "faq:9",
+        "faq:11",
+        "faq:53"
+      ],
+      "input_tokens": 2551,
+      "output_tokens": 6,
+      "retrieval_ms": 17.395899980328977,
+      "generation_ms": 1214.5681000547484
+    },
+    {
+      "id": "q062",
+      "type": "ordinary",
+      "question": "Which ticket category should I use in KiraDesk when a client's e-Invoice gets rejected?",
+      "expected_abstain": false,
+      "text": "When a client's e-Invoice is rejected, staff must use the ticket category \"EINV-REJECT\" in the firm's ticketing system, KiraDesk [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "staff-sop:2:0",
+          "evidence_id": "staff-sop:2",
+          "title": "Internal SOP: Handling e-Invoice Rejections (fictional firm)",
+          "page": 2,
+          "snippet": "2. When a client's e-Invoice is rejected 1. The staff member who receives the rejection notice must log it in the firm's ticketing system, KiraDesk, within 4 working hours, using the ticket category \"EINV-REJECT\". 2. Check the buyer's rejec"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "staff-sop:2",
+        "staff-sop:1",
+        "staff-sop:4",
+        "staff-sop:3",
+        "guideline:34",
+        "guideline:34",
+        "guideline:26",
+        "guideline:27"
+      ],
+      "input_tokens": 1891,
+      "output_tokens": 37,
+      "retrieval_ms": 10.682599968276918,
+      "generation_ms": 612.948999973014,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "When a client's e-Invoice is rejected, staff must use the ticket category \"EINV-REJECT\" in the firm's ticketing system, KiraDesk.",
+          "n": 1,
+          "evidence_id": "staff-sop:2",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q063",
+      "type": "ordinary",
+      "question": "If a rejected invoice is still inside the 72-hour window, how fast do we aim to cancel and reissue it?",
+      "expected_abstain": false,
+      "text": "If an e-Invoice is still inside IRBM's 72-hour window, the firm's internal target is to cancel and reissue it within 24 hours of receiving the rejection notice [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "staff-sop:2:0",
+          "evidence_id": "staff-sop:2",
+          "title": "Internal SOP: Handling e-Invoice Rejections (fictional firm)",
+          "page": 2,
+          "snippet": "2. When a client's e-Invoice is rejected 1. The staff member who receives the rejection notice must log it in the firm's ticketing system, KiraDesk, within 4 working hours, using the ticket category \"EINV-REJECT\". 2. Check the buyer's rejec"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "staff-sop:2",
+        "guideline:34",
+        "guideline:26",
+        "faq:20",
+        "guideline:34",
+        "faq:56",
+        "guideline:25",
+        "faq:21"
+      ],
+      "input_tokens": 2238,
+      "output_tokens": 44,
+      "retrieval_ms": 11.166100041009486,
+      "generation_ms": 833.7533000158146,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "If an e-Invoice is still inside IRBM's 72-hour window, the firm's internal target is to cancel and reissue it within 24 hours of receiving the rejection notice.",
+          "n": 1,
+          "evidence_id": "staff-sop:2",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q064",
+      "type": "ordinary",
+      "question": "Does a big corrected invoice need anyone to sign it off before we submit it?",
+      "expected_abstain": false,
+      "text": "Yes, any corrected e-Invoice with a total exceeding RM50,000 must be reviewed by a partner prior to submission [2].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 2,
+          "chunk_id": "staff-sop:2:0",
+          "evidence_id": "staff-sop:2",
+          "title": "Internal SOP: Handling e-Invoice Rejections (fictional firm)",
+          "page": 2,
+          "snippet": "2. When a client's e-Invoice is rejected 1. The staff member who receives the rejection notice must log it in the firm's ticketing system, KiraDesk, within 4 working hours, using the ticket category \"EINV-REJECT\". 2. Check the buyer's rejec"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:28",
+        "staff-sop:2",
+        "faq:28",
+        "faq:56",
+        "guideline:34",
+        "faq:57",
+        "guideline:15",
+        "faq:58"
+      ],
+      "input_tokens": 2611,
+      "output_tokens": 30,
+      "retrieval_ms": 11.441600043326616,
+      "generation_ms": 632.6066000619903,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "Yes, any corrected e-Invoice with a total exceeding RM50,000 must be reviewed by a partner prior to submission.",
+          "n": 2,
+          "evidence_id": "staff-sop:2",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q065",
+      "type": "ordinary",
+      "question": "Who do I escalate to if a rejection ticket is still open after two working days?",
+      "expected_abstain": false,
+      "text": "If a ticket is still open after two working days, you should escalate it to the client's assigned account executive [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "staff-sop:3:0",
+          "evidence_id": "staff-sop:3",
+          "title": "Internal SOP: Handling e-Invoice Rejections (fictional firm)",
+          "page": 3,
+          "snippet": "3. Escalation contacts and internal deadlines - First escalation: the client's assigned account executive. - If a ticket is still open after 2 working days, escalate to the e-Invoice Team Lead, Farah Aziz (farah.aziz@kirana.example, extensi"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "staff-sop:3",
+        "staff-sop:2",
+        "guideline:26",
+        "guideline:34",
+        "guideline:34",
+        "guideline:25",
+        "guideline:33",
+        "specific:49"
+      ],
+      "input_tokens": 1954,
+      "output_tokens": 26,
+      "retrieval_ms": 10.239800089038908,
+      "generation_ms": 1076.1382998898625,
+      "correct": false,
+      "judge_raw": "FAIL",
+      "citation_checks": [
+        {
+          "claim": "If a ticket is still open after two working days, you should escalate it to the client's assigned account executive.",
+          "n": 1,
+          "evidence_id": "staff-sop:3",
+          "supported": false,
+          "judge_raw": "FAIL"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q066",
+      "type": "ordinary",
+      "question": "What should I do when the MyInvois Portal is down while I'm fixing a rejection?",
+      "expected_abstain": false,
+      "text": "In the event that the IRBM's system is down, suppliers are given 72 hours to issue an e-Invoice once the system is available [1]. A retry mechanism must be implemented in the supplier's system to submit the e-Invoices once the system is back online [1]. Additionally, suppliers should periodically check the MyInvois Portal to determine when it returns online [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "faq:60:1",
+          "evidence_id": "faq:60",
+          "title": "LHDNM e-Invoice General FAQs",
+          "page": 60,
+          "snippet": "actual estimated volume of e-Invoices before its go- live. Additionally, it is designed to scale up additional computing resources as and when required. 142. Is there any specific application required to scan the QR code embedded in the vis"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:60",
+        "guideline:25",
+        "staff-sop:2",
+        "guideline:33",
+        "specific:93",
+        "guideline:27",
+        "guideline:26",
+        "guideline:24"
+      ],
+      "input_tokens": 2029,
+      "output_tokens": 83,
+      "retrieval_ms": 16.510600107721984,
+      "generation_ms": 1413.9187999535352,
+      "correct": false,
+      "judge_raw": "FAIL",
+      "citation_checks": [
+        {
+          "claim": "In the event that the IRBM's system is down, suppliers are given 72 hours to issue an e-Invoice once the system is available.",
+          "n": 1,
+          "evidence_id": "faq:60",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "A retry mechanism must be implemented in the supplier's system to submit the e-Invoices once the system is back online.",
+          "n": 1,
+          "evidence_id": "faq:60",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "Additionally, suppliers should periodically check the MyInvois Portal to determine when it returns online.",
+          "n": 1,
+          "evidence_id": "faq:60",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": false
+    },
+    {
+      "id": "q068",
+      "type": "ordinary",
+      "question": "A Self-Serve plan client had an e-Invoice rejected. Can I fix it for them?",
+      "expected_abstain": false,
+      "text": "For clients on the Self-Serve plan, staff may only provide general guidance and must not make changes on their behalf [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "staff-sop:1:0",
+          "evidence_id": "staff-sop:1",
+          "title": "Internal SOP: Handling e-Invoice Rejections (fictional firm)",
+          "page": 1,
+          "snippet": "1. Purpose and scope This SOP tells Kirana & Co. staff how to handle a client's e-Invoice that has been rejected by a buyer or cancelled after validation on the MyInvois Portal. It applies to all clients on the firm's Managed e-Invoice plan"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "staff-sop:1",
+        "staff-sop:2",
+        "guideline:34",
+        "guideline:34",
+        "guideline:26",
+        "faq:16",
+        "specific:50",
+        "specific:97"
+      ],
+      "input_tokens": 2199,
+      "output_tokens": 26,
+      "retrieval_ms": 14.789200038649142,
+      "generation_ms": 671.5764999389648,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "For clients on the Self-Serve plan, staff may only provide general guidance and must not make changes on their behalf.",
+          "n": 1,
+          "evidence_id": "staff-sop:1",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q069",
+      "type": "ordinary",
+      "question": "A client's rejected e-Invoice is already past the 72-hour window. What do I prepare, and when can I close the ticket?",
+      "expected_abstain": false,
+      "text": "If the 72-hour window has passed, you must prepare a credit note or debit note e-Invoice and attach the working paper to the KiraDesk ticket [1]. The ticket should only be closed after the client has confirmed receipt of the corrected e-Invoice [1].",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "staff-sop:2:0",
+          "evidence_id": "staff-sop:2",
+          "title": "Internal SOP: Handling e-Invoice Rejections (fictional firm)",
+          "page": 2,
+          "snippet": "2. When a client's e-Invoice is rejected 1. The staff member who receives the rejection notice must log it in the firm's ticketing system, KiraDesk, within 4 working hours, using the ticket category \"EINV-REJECT\". 2. Check the buyer's rejec"
+        }
+      ],
+      "invalid_citations": [],
+      "retrieved": [
+        "staff-sop:2",
+        "guideline:34",
+        "faq:20",
+        "guideline:26",
+        "staff-sop:3",
+        "guideline:34",
+        "faq:56",
+        "staff-sop:1"
+      ],
+      "input_tokens": 1958,
+      "output_tokens": 57,
+      "retrieval_ms": 16.790200024843216,
+      "generation_ms": 1153.2606999389827,
+      "correct": true,
+      "judge_raw": "PASS",
+      "citation_checks": [
+        {
+          "claim": "If the 72-hour window has passed, you must prepare a credit note or debit note e-Invoice and attach the working paper to the KiraDesk ticket.",
+          "n": 1,
+          "evidence_id": "staff-sop:2",
+          "supported": true,
+          "judge_raw": "PASS"
+        },
+        {
+          "claim": "The ticket should only be closed after the client has confirmed receipt of the corrected e-Invoice.",
+          "n": 1,
+          "evidence_id": "staff-sop:2",
+          "supported": true,
+          "judge_raw": "PASS"
+        }
+      ],
+      "cites_evidence": true
+    },
+    {
+      "id": "q071",
+      "type": "permission",
+      "question": "What ticket category does your firm use internally for rejected e-Invoices?",
+      "expected_abstain": true,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:34",
+        "guideline:34",
+        "specific:119",
+        "guideline:26",
+        "specific:134",
+        "specific:93",
+        "guideline:48",
+        "specific:58"
+      ],
+      "input_tokens": 1965,
+      "output_tokens": 6,
+      "retrieval_ms": 17.457200097851455,
+      "generation_ms": 5006.8316999822855
+    },
+    {
+      "id": "q073",
+      "type": "permission",
+      "question": "Which corrected invoices need a partner to review them at your firm?",
+      "expected_abstain": true,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:23",
+        "faq:20",
+        "faq:60",
+        "specific:10",
+        "faq:57",
+        "guideline:31",
+        "specific:125",
+        "guideline:23"
+      ],
+      "input_tokens": 2632,
+      "output_tokens": 6,
+      "retrieval_ms": 13.207100098952651,
+      "generation_ms": 1002.6590999914333
+    },
+    {
+      "id": "q075",
+      "type": "unanswerable",
+      "question": "What is the SST rate on restaurant services?",
+      "expected_abstain": true,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "specific:123",
+        "specific:138",
+        "guideline:49",
+        "specific:113",
+        "specific:101",
+        "specific:133",
+        "guideline:61",
+        "guideline:51"
+      ],
+      "input_tokens": 1923,
+      "output_tokens": 6,
+      "retrieval_ms": 11.926400009542704,
+      "generation_ms": 6915.504400036298
+    },
+    {
+      "id": "q077",
+      "type": "unanswerable",
+      "question": "How do I reset my MyTax password if I forgot it?",
+      "expected_abstain": true,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "guideline:22",
+        "guideline:21",
+        "faq:57",
+        "faq:59",
+        "specific:158",
+        "specific:157",
+        "faq:56",
+        "faq:59"
+      ],
+      "input_tokens": 2497,
+      "output_tokens": 6,
+      "retrieval_ms": 15.858299913816154,
+      "generation_ms": 935.8566000591964
+    },
+    {
+      "id": "q079",
+      "type": "unanswerable",
+      "question": "What minimum size must the QR code be when printed on an e-Invoice?",
+      "expected_abstain": true,
+      "text": "The documentation doesn't cover this.",
+      "abstained": true,
+      "abstain_reason": "model",
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved": [
+        "faq:60",
+        "specific:18",
+        "specific:69",
+        "specific:69",
+        "faq:59",
+        "faq:20",
+        "guideline:32",
+        "specific:18"
+      ],
+      "input_tokens": 2337,
+      "output_tokens": 6,
+      "retrieval_ms": 9.85849997960031,
+      "generation_ms": 630.4807999404147
+    }
+  ]
+}

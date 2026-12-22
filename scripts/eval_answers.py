@@ -1,6 +1,6 @@
 """End-to-end answer eval: correctness, citation support, abstention, latency, cost.
 
-Usage: python -m scripts.eval_answers [--split dev|heldout|all] [--limit N]
+Usage: python -m scripts.eval_answers [--split dev|heldout|all] [--limit N] [--throttle S]
 
 Grading:
 - Abstention and cited-evidence checks are code-graded against labels.
@@ -110,16 +110,22 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", default="dev", choices=["dev", "heldout", "all"])
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--throttle", type=float, default=0.0,
+                        help="min seconds between answer calls (free-tier per-minute limits)")
     args = parser.parse_args()
 
     assistant = build_assistant(settings)
     chunk_text = {c.id: c.text for c in load_chunks(settings.chunks_path)}
-    judge_client = OpenAI(base_url=settings.llm_base_url, api_key=settings.llm_api_key)
+    judge_client = OpenAI(base_url=settings.judge_base_url or settings.llm_base_url,
+                          api_key=settings.judge_api_key or settings.llm_api_key,
+                          max_retries=settings.llm_max_retries)
     questions = load_questions(QUESTIONS_PATH, args.split)[: args.limit]
 
     rows, latencies, judge_tokens = [], [], 0
+    last_call = 0.0
     for q in questions:
-        start = time.perf_counter()
+        time.sleep(max(0.0, args.throttle - (time.perf_counter() - last_call)))
+        last_call = start = time.perf_counter()
         answer = assistant.ask(q["question"], q["role"])
         latencies.append((time.perf_counter() - start) * 1000)
 
